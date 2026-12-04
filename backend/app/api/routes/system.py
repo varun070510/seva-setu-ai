@@ -23,6 +23,7 @@ from app.db.models import (
 from app.db.session import get_db
 from app.rag.embeddings import get_embedder
 from app.rag.qdrant_store import get_qdrant_client
+from app.services.scheduler_service import get_scheduler_status
 from app.services.translation_service import get_bhashini_status, transcribe_with_bhashini
 
 router = APIRouter(prefix="/api", tags=["System & Dashboard"])
@@ -69,7 +70,15 @@ def health_check(db: Session = Depends(get_db)):
         "qdrant_mode": qdrant_mode,
         "qdrant_points": qdrant_points,
         "embedding_provider": embedder.provider_name,
+        "llm_provider": f"groq:{settings.GROQ_MODEL}"
+        if settings.GROQ_API_KEY
+        else (f"gemini:{settings.GEMINI_MODEL}" if settings.GEMINI_API_KEY else "deterministic-nlp-fallback"),
+        "groq_configured": bool(settings.GROQ_API_KEY),
+        "groq_model": settings.GROQ_MODEL,
         "gemini_configured": bool(settings.GEMINI_API_KEY),
+        "email_configured": settings.email_delivery_configured,
+        "email_provider": settings.EMAIL_PROVIDER.strip().lower() or "unconfigured",
+        "scheduler": get_scheduler_status(),
         "ocr_backend": ocr_status,
         "bhashini": get_bhashini_status(),
     }

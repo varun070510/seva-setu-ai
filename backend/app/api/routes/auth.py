@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.deps import get_current_user
 from app.core.security import create_access_token, hash_password, verify_password
-from app.db.models import CitizenProfile, User
+from app.db.models import CitizenProfile, NotificationPreference, User
 from app.db.session import get_db
 from app.schemas import (
     AuthTokenResponse,
@@ -47,7 +47,9 @@ def register(payload: UserRegisterRequest, db: Session = Depends(get_db)):
     db.flush()
 
     profile = CitizenProfile(user_id=user.id)
+    prefs = NotificationPreference(user_id=user.id)
     db.add(profile)
+    db.add(prefs)
     db.commit()
     db.refresh(user)
 

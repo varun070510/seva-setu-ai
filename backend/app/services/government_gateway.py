@@ -322,6 +322,10 @@ def resolve_portals_for_query(
 
     scored: List[tuple[float, Dict[str, Any]]] = []
     for src in sources:
+        # Strict state boundary: never recommend another state's portal when citizen specified a State/UT
+        if matched_jur_code and src.jurisdiction_code not in ("IN", matched_jur_code):
+            continue
+
         haystack = " ".join(
             [
                 src.name,
@@ -393,26 +397,26 @@ def resolve_portals_for_query(
     scored.sort(key=lambda item: item[0], reverse=True)
     results = [item[1] for item in scored[:limit]]
 
-    # Always include the state's official portal if a specific State/UT was matched and isn't already listed
+    # Always include the matched State/UT's official portal prominently when relevant
     if matched_jur and matched_jur.code != "IN":
-        results.append(
-            {
-                "id": f"jurisdiction-{matched_jur.code.lower()}",
-                "name": f"{matched_jur.name} Official Government Portal",
-                "category": "State / UT Portal",
-                "domain_agent": "Citizen Services",
-                "government_level": matched_jur.jurisdiction_type,
-                "jurisdiction_code": matched_jur.code,
-                "department": f"Government of {matched_jur.name}",
-                "official_url": matched_jur.main_portal_url,
-                "integration_mode": "Verified Jurisdiction Link Resolver",
-                "source_status": matched_jur.discovery_status,
-                "description": f"Official {matched_jur.jurisdiction_type.lower()} portal and citizen service gateway for {matched_jur.name}.",
-                "procedure_steps": f"Visit {matched_jur.main_portal_url} or {matched_jur.citizen_service_portal_url} for state-specific services.",
-                "last_verified_at": "2026-12-04",
-                "relevance_score": 3.0,
-            }
-        )
+        state_entry = {
+            "id": f"jurisdiction-{matched_jur.code.lower()}",
+            "name": f"{matched_jur.name} Official Government Portal",
+            "category": "State / UT Portal",
+            "domain_agent": "Citizen Services",
+            "government_level": matched_jur.jurisdiction_type,
+            "jurisdiction_code": matched_jur.code,
+            "department": f"Government of {matched_jur.name}",
+            "official_url": matched_jur.main_portal_url,
+            "integration_mode": "Verified Jurisdiction Link Resolver",
+            "source_status": matched_jur.discovery_status,
+            "description": f"Official {matched_jur.jurisdiction_type.lower()} portal and citizen service gateway for {matched_jur.name}.",
+            "procedure_steps": f"Visit {matched_jur.main_portal_url} or {matched_jur.citizen_service_portal_url} for state-specific services.",
+            "last_verified_at": "2026-12-04",
+            "relevance_score": 3.0,
+        }
+        insert_pos = min(1, len(results))
+        results.insert(insert_pos, state_entry)
 
     # Deduplicate by official_url
     deduped: List[Dict[str, Any]] = []

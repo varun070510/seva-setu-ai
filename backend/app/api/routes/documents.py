@@ -17,6 +17,7 @@ from app.schemas import (
 from app.services.ocr_service import (
     analyze_documents_for_scheme,
     delete_temp_file_safely,
+    enrich_validity_and_renewal,
     validate_and_process_upload,
 )
 from app.services.scheme_service import get_scheme_by_id
@@ -114,7 +115,13 @@ def analyze_document(
         # Apply citizen corrections cleanly to stored document fields
         stored_fields = dict(doc_obj.extracted_fields or {})
         stored_fields.update(merged_fields)
-        stored_fields.setdefault("document_type", doc_obj.document_type)
+        target_doc_type = str(stored_fields.get("document_type") or doc_obj.document_type)
+        doc_obj.document_type = target_doc_type
+        if merged_fields.get("expiry_date"):
+            stored_fields["expiry_source"] = "citizen_confirmed"
+        else:
+            stored_fields.pop("expiry_source", None)
+        stored_fields = enrich_validity_and_renewal(target_doc_type, stored_fields)
         doc_obj.extracted_fields = stored_fields
         merged_fields = stored_fields
         available_names.append(f"{doc_obj.filename} {doc_obj.document_type}")

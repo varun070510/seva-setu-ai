@@ -14,6 +14,7 @@ from app.api.routes import (
     documents,
     eligibility,
     gateway,
+    notifications,
     progress,
     recommendations,
     schemes,
@@ -22,9 +23,10 @@ from app.api.routes import (
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.db.models import Base
-from app.db.session import SessionLocal, engine
+from app.db.session import SessionLocal, engine, ensure_schema_extensions
 from app.rag.ingest import ingest_knowledge_base
 from app.services.government_gateway import seed_government_gateway_catalogue
+from app.services.scheduler_service import start_background_scheduler, stop_background_scheduler
 from app.services.scheme_service import seed_schemes_from_json
 
 logger = configure_logging()
@@ -34,6 +36,7 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     """Initialize database schema, seed verified schemes, gateway catalogue, and index Qdrant RAG."""
+    ensure_schema_extensions(engine)
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
@@ -55,8 +58,11 @@ async def lifespan(_app: FastAPI):
     except Exception as exc:
         logger.error("Qdrant RAG indexing error during startup: %s", exc)
 
+    start_background_scheduler()
+
     yield
 
+    stop_background_scheduler()
     from app.rag.qdrant_store import reset_qdrant_client
     reset_qdrant_client()
 
@@ -108,6 +114,7 @@ app.include_router(documents.router)
 app.include_router(recommendations.router)
 app.include_router(progress.router)
 app.include_router(gateway.router)
+app.include_router(notifications.router)
 app.include_router(system.router)
 
 

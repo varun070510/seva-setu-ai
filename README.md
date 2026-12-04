@@ -25,9 +25,10 @@ SEVA SETU AI is a full-stack Agentic AI citizen service intelligence platform fo
 cp .env.example .env
 ```
 - **Database**: Leave `DATABASE_URL=sqlite:///./sevasetu_dev.db` for instant local development, or paste your PostgreSQL / Supabase URI (`postgresql://...` or `postgres://...`) into `.env` — [config.py](file:///Users/varun/Desktop/SEVASETU%20AI/backend/app/core/config.py) automatically normalizes it to `postgresql+psycopg://` with `sslmode=require` and PgBouncer pooler compatibility.
-- **LLM Provider**: Add `GEMINI_API_KEY=...` in `.env` for Google Gemini (`gemini-2.5-flash` + `text-embedding-004`). Without an API key, SEVA SETU AI automatically checks local Ollama (`http://localhost:11434`) and falls back transparently to its deterministic multilingual NLP extractor (`deterministic-nlp-fallback`).
+- **LLM Provider**: Add `GROQ_API_KEY=...` in `.env` for Groq (`qwen/qwen3.8-27b` via `GROQ_BASE_URL`), or optionally `GEMINI_API_KEY=...` for Google Gemini (`gemini-2.5-flash` fallback). Without an API key, SEVA SETU AI automatically checks local Ollama (`http://localhost:11434`) and falls back transparently to its deterministic multilingual NLP extractor (`deterministic-nlp-fallback`).
 - **Qdrant Vector Store**: Leave `QDRANT_URL` empty to use embedded local Qdrant persistence (`backend/qdrant_storage`), or set `QDRANT_URL` + `QDRANT_API_KEY` for Qdrant Cloud.
 - **OCR Engine**: Install Tesseract OCR (`brew install tesseract` on macOS or `apt-get install tesseract-ocr` on Linux). On macOS, if `tesseract` is not installed, SEVA SETU AI automatically uses built-in Apple Vision OCR (`VNRecognizeTextRequest`) alongside `pypdf` + `pypdfium2`.
+- **Smart Email Notifications & Monitoring Scheduler**: Set `EMAIL_PROVIDER` (`resend`, `brevo`, or `smtp`), `EMAIL_API_KEY` (or `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD`), `EMAIL_FROM_ADDRESS`, `FRONTEND_URL`, `BACKEND_URL`, and optional `ADMIN_EMAILS` in `.env`. Without external email credentials, notifications remain honestly logged in-app (`skipped_unconfigured`) without faking external delivery. APScheduler runs deadline and scheme monitoring checks automatically when `ENABLE_BACKGROUND_SCHEDULER=true`.
 
 ### 2. Backend Setup & Database Migrations
 ```bash
@@ -86,7 +87,7 @@ npm --prefix frontend run build
 ## Deployment Configuration
 
 - **Frontend (Vercel)**: Deploy `frontend/` with `frontend/vercel.json`. Set `VITE_API_BASE_URL` to your deployed backend URL.
-- **Backend (Render)**: Deploy using `render.yaml` and `backend/Dockerfile` (includes `tesseract-ocr`). Configure `DATABASE_URL` (Supabase PostgreSQL), `QDRANT_URL`, `QDRANT_API_KEY`, `GEMINI_API_KEY`, `SECRET_KEY`, and `CORS_ORIGINS`.
+- **Backend (Render)**: Deploy using `render.yaml` and `backend/Dockerfile` (includes `tesseract-ocr`). Configure `DATABASE_URL` (Supabase PostgreSQL), `QDRANT_URL`, `QDRANT_API_KEY`, `GROQ_API_KEY` (or optional `GEMINI_API_KEY`), `SECRET_KEY`, and `CORS_ORIGINS`.
 - **Full Local Stack via Docker**: Run `docker compose up --build` using `docker-compose.yml` (starts PostgreSQL 16, Qdrant, and FastAPI backend).
 
 ---

@@ -10,6 +10,7 @@ from app.core.deps import get_current_user
 from app.db.models import ApplicationProgress, Scheme, User
 from app.db.session import get_db
 from app.schemas import ProgressCreateRequest, ProgressResponse, ProgressUpdateRequest
+from app.services.deadline_engine import SUBMITTED_OR_COMPLETED_STATUSES, cancel_reminders_for_progress
 
 router = APIRouter(prefix="/api/progress", tags=["Citizen Progress Tracker"])
 
@@ -82,6 +83,8 @@ def create_or_upsert_progress(
 
     db.commit()
     db.refresh(item)
+    if item.status in SUBMITTED_OR_COMPLETED_STATUSES:
+        cancel_reminders_for_progress(db, item.id)
     return _serialize_progress(item, scheme)
 
 
@@ -104,6 +107,8 @@ def update_progress(
         item.notes = payload.notes
     db.commit()
     db.refresh(item)
+    if item.status in SUBMITTED_OR_COMPLETED_STATUSES:
+        cancel_reminders_for_progress(db, item.id)
 
     scheme = db.get(Scheme, item.scheme_id)
     if not scheme:

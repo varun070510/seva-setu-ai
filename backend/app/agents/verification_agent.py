@@ -94,21 +94,53 @@ def run_verification_agent(state: SevaSetuAgentState) -> SevaSetuAgentState:
                 }
             )
 
+    discovered_services = list(state.get("discovered_services") or [])
+    verified_services: List[Dict[str, Any]] = []
+    for svc in discovered_services:
+        links = svc.get("official_links") or []
+        src_url = str(svc.get("source_url", "")).strip()
+        valid_urls = [
+            l.get("url", "") for l in links
+            if str(l.get("url", "")).startswith("https://") and any(dom in str(l.get("url", "")).lower() for dom in _TRUSTED_DOMAINS)
+        ]
+        if valid_urls or (src_url.startswith("https://") and any(dom in src_url.lower() for dom in _TRUSTED_DOMAINS)):
+            svc_verified_at = str(svc.get("last_verified_at", "")).strip()
+            try:
+                v_date = datetime.strptime(svc_verified_at, "%Y-%m-%d").date()
+                age_days = (today - v_date).days
+                if age_days > 365:
+                    warnings.append(
+                        f"Service '{svc.get('title')}' was last verified on {svc_verified_at} ({age_days} days ago); confirm current fees/documents on the official portal."
+                    )
+            except ValueError:
+                pass
+            verified_services.append(svc)
+        else:
+            rejected_claims.append(
+                {
+                    "scheme_id": svc.get("id"),
+                    "scheme_name": svc.get("title"),
+                    "reason": "Citizen service guide lacks verified https:// .gov.in/.nic.in source URL.",
+                }
+            )
+
     verification_summary = {
         "verified_count": len(verified_ids),
         "verified_portals_count": len(verified_portals),
+        "verified_services_count": len(verified_services),
         "rejected_count": len(rejected_claims),
         "warnings_count": len(warnings),
-        "all_claims_grounded": (len(verified_ids) + len(verified_portals)) > 0,
+        "all_claims_grounded": (len(verified_ids) + len(verified_portals) + len(verified_services)) > 0,
     }
 
     elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
     trace: AgentTraceRecord = {
         "agent_name": "Verification Agent",
         "step_order": 5,
-        "status": "warning" if warnings or (not verified_ids and not verified_portals) else "completed",
+        "status": "warning" if warnings or (not verified_ids and not verified_portals and not verified_services) else "completed",
         "input_summary": {
             "candidate_schemes": len(eligibility_results),
+            "candidate_services": len(discovered_services),
             "candidate_portals": len(discovered_portals),
         },
         "output_summary": verification_summary,
@@ -123,6 +155,7 @@ def run_verification_agent(state: SevaSetuAgentState) -> SevaSetuAgentState:
     return {
         "verified_scheme_ids": verified_ids,
         "verified_portals": verified_portals,
+        "verified_services": verified_services,
         "rejected_claims": rejected_claims,
         "verification_summary": verification_summary,
         "traces": traces,

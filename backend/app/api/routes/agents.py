@@ -53,6 +53,7 @@ def execute_agent_workflow(
         user_id=current_user.id if current_user else None,
         existing_profile=profile_ctx,
         save_recommendations=bool(current_user and payload.save_recommendations),
+        conversation_history=payload.conversation_history,
     )
     return AgentRunResponse.model_validate(result)
 

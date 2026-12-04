@@ -7,6 +7,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.security import decode_access_token
 from app.db.models import User
 from app.db.session import get_db
@@ -61,3 +62,19 @@ def get_optional_user(
         return db.get(User, user_id)
     except jwt.PyJWTError:
         return None
+
+
+def is_admin_user(user: User) -> bool:
+    """Determine if authenticated user has admin monitoring/verification privileges."""
+    settings = get_settings()
+    return user.role == "admin" or user.email.lower() in settings.admin_email_set
+
+
+def require_admin_user(current_user: User = Depends(get_current_user)) -> User:
+    """Enforce admin RBAC on scheme monitoring and update verification endpoints."""
+    if not is_admin_user(current_user):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator role required for scheme monitoring and update verification.",
+        )
+    return current_user

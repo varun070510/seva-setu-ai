@@ -43,6 +43,24 @@ def post_chat_message(
 ):
     profile_ctx = _load_profile_dict(db, current_user, payload.profile_override)
 
+    from sqlalchemy import select as sa_select
+
+    prior_rows = list(
+        db.scalars(
+            sa_select(ChatMessage)
+            .where(ChatMessage.user_id == current_user.id, ChatMessage.session_id == payload.session_id)
+            .order_by(ChatMessage.created_at)
+        ).all()
+    )[-8:]
+    history_ctx = [
+        {
+            "role": m.role,
+            "content": m.content,
+            "structured_payload": m.structured_payload or {},
+        }
+        for m in prior_rows
+    ]
+
     user_msg = ChatMessage(
         user_id=current_user.id,
         session_id=payload.session_id,
@@ -60,6 +78,7 @@ def post_chat_message(
         user_id=current_user.id,
         existing_profile=profile_ctx,
         save_recommendations=True,
+        conversation_history=history_ctx,
     )
 
     _sync_extracted_profile(db, current_user, workflow_res.get("extracted_profile", {}))
@@ -71,9 +90,11 @@ def post_chat_message(
         "extracted_profile": workflow_res["extracted_profile"],
         "missing_information": workflow_res["missing_information"],
         "follow_up_questions": workflow_res["follow_up_questions"],
+        "quick_replies": workflow_res.get("quick_replies", []),
         "needs_clarification": workflow_res["needs_clarification"],
         "recommendations": workflow_res["recommendations"],
         "connected_portals": workflow_res.get("connected_portals", []),
+        "service_guides": workflow_res.get("service_guides", []),
         "uncertainties": workflow_res["uncertainties"],
         "citations": workflow_res["citations"],
         "verification_summary": workflow_res["verification_summary"],

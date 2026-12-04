@@ -44,6 +44,7 @@ class UserResponse(BaseModel):
     id: str
     name: str
     email: EmailStr
+    role: str = "citizen"
     preferred_language: str
     consent_given: bool
     consent_timestamp: Optional[datetime] = None
@@ -139,6 +140,11 @@ class SchemeSummaryResponse(BaseModel):
     age_summary: Optional[str] = None
     benefits: str
     application_deadline: Optional[str] = None
+    application_open_date: Optional[datetime] = None
+    application_close_date: Optional[datetime] = None
+    deadline_verified: bool = False
+    deadline_timezone: str = "Asia/Kolkata"
+    deadline_extended: bool = False
     application_url: str
     source_url: str
     last_verified_at: str
@@ -213,11 +219,12 @@ class AgentStepTrace(BaseModel):
 
 
 class AgentRunRequest(BaseModel):
-    message: str = Field(..., min_length=2, max_length=2000)
+    message: str = Field(..., min_length=1, max_length=2000)
     language: SupportedLanguage = "en"
     profile_override: Optional[CitizenProfileUpdate] = None
     session_id: str = "default"
     save_recommendations: bool = True
+    conversation_history: List[Dict[str, Any]] = Field(default_factory=list)
 
 
 class SchemeGuidanceItem(BaseModel):
@@ -267,9 +274,11 @@ class AgentRunResponse(BaseModel):
     extracted_profile: Dict[str, Any]
     missing_information: List[str]
     follow_up_questions: List[str]
+    quick_replies: List[str] = Field(default_factory=list)
     needs_clarification: bool
     recommendations: List[SchemeGuidanceItem]
     connected_portals: List[ConnectedPortalItem] = Field(default_factory=list)
+    service_guides: List[Dict[str, Any]] = Field(default_factory=list)
     roadmap_summary: str
     uncertainties: List[str]
     citations: List[SourceCitation]
@@ -388,3 +397,123 @@ class ProgressResponse(BaseModel):
         "All submitted/review/approved/rejected statuses are citizen-confirmed self-tracking entries, not live government portal feeds."
     )
     updated_at: datetime
+
+
+# ---------------------------------------------------------------------------
+# Smart Notifications, Scheme Monitoring & Application Reminders
+# ---------------------------------------------------------------------------
+NotificationFrequency = Literal["immediate", "daily_digest", "weekly_digest"]
+
+
+class NotificationPreferenceResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    user_id: str
+    email_enabled: bool
+    new_scheme_alerts: bool
+    scheme_update_alerts: bool
+    deadline_reminders: bool
+    incomplete_application_reminders: bool
+    preferred_frequency: NotificationFrequency = "immediate"
+    email_provider_configured: bool = False
+    email_provider: str = ""
+    updated_at: datetime
+
+
+class NotificationPreferenceUpdate(BaseModel):
+    email_enabled: Optional[bool] = None
+    new_scheme_alerts: Optional[bool] = None
+    scheme_update_alerts: Optional[bool] = None
+    deadline_reminders: Optional[bool] = None
+    incomplete_application_reminders: Optional[bool] = None
+    preferred_frequency: Optional[NotificationFrequency] = None
+
+
+class NotificationLogItem(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    user_id: str
+    scheme_id: Optional[str] = None
+    scheme_name: Optional[str] = None
+    application_progress_id: Optional[str] = None
+    notification_type: str
+    subject: str
+    summary_text: str = ""
+    delivery_status: str
+    provider_name: Optional[str] = None
+    provider_message_id: Optional[str] = None
+    error_message: Optional[str] = None
+    retry_count: int = 0
+    max_retries: int = 3
+    is_read: bool = False
+    sent_at: Optional[datetime] = None
+    created_at: datetime
+
+
+class ScheduledReminderItem(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    user_id: str
+    scheme_id: str
+    scheme_name: Optional[str] = None
+    application_url: Optional[str] = None
+    application_progress_id: Optional[str] = None
+    application_status: Optional[str] = None
+    reminder_type: str
+    scheduled_at: datetime
+    status: str
+    dismissed_at: Optional[datetime] = None
+    sent_at: Optional[datetime] = None
+    created_at: datetime
+
+
+class SchemeUpdateItem(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    scheme_id: Optional[str] = None
+    scheme_name: str
+    update_type: str
+    previous_data: Dict[str, Any] = Field(default_factory=dict)
+    updated_data: Dict[str, Any] = Field(default_factory=dict)
+    source_url: str
+    published_at: Optional[str] = None
+    verification_status: str
+    detected_at: datetime
+    verified_at: Optional[datetime] = None
+    reviewer_notes: Optional[str] = None
+
+
+class NotificationCenterResponse(BaseModel):
+    unread_count: int
+    recent_notifications: List[NotificationLogItem] = Field(default_factory=list)
+    new_scheme_alerts: List[SchemeUpdateItem] = Field(default_factory=list)
+    upcoming_deadlines: List[Dict[str, Any]] = Field(default_factory=list)
+    incomplete_reminders: List[ScheduledReminderItem] = Field(default_factory=list)
+    preferences: NotificationPreferenceResponse
+
+
+class TestEmailResponse(BaseModel):
+    is_test_email: bool = True
+    delivered: bool
+    delivery_status: str
+    provider_name: str
+    provider_configured: bool
+    provider_message_id: Optional[str] = None
+    message: str
+    preview_html: Optional[str] = None
+    preview_text: Optional[str] = None
+    notification: NotificationLogItem
+
+
+class SchemeUpdateVerifyRequest(BaseModel):
+    verification_status: Literal["VERIFIED", "REJECTED"]
+    reviewer_notes: Optional[str] = Field(None, max_length=1000)
+
+
+class SchemeMonitorRunRequest(BaseModel):
+    urls: Optional[List[str]] = None
+    candidates: Optional[List[Dict[str, Any]]] = None

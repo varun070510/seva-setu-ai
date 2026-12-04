@@ -208,6 +208,38 @@ def _extract_gateway_chunks(settings) -> List[DocumentChunk]:
                     last_verified_at="2026-12-04",
                 )
             )
+
+    if settings.citizen_services_data_path.exists():
+        services = json.loads(settings.citizen_services_data_path.read_text(encoding="utf-8"))
+        for svc in services:
+            primary_url = svc["official_links"][0]["url"] if svc.get("official_links") else "https://services.india.gov.in/"
+            docs_str = "; ".join(svc.get("required_documents", []))
+            steps_str = " ".join(svc.get("steps", []))
+            conds_str = "; ".join(svc.get("eligibility_conditions", []))
+            body = (
+                f"Citizen Service: {svc['title']}. Department: {svc['department']}. "
+                f"Jurisdiction: {svc['jurisdiction']}. {svc['direct_answer']} "
+                f"Required Documents: {docs_str}. How to Apply: {steps_str}. "
+                f"Conditions: {conds_str}. Fees & Timeline: {svc.get('fees_and_timeline', '')}."
+            )
+            states = ["Karnataka"] if "karnataka" in svc.get("jurisdiction", "").lower() else ["All India"]
+            for idx, piece in enumerate(split_text_into_chunks(body, max_chars=750, overlap_chars=80)):
+                chunks.append(
+                    DocumentChunk(
+                        chunk_id=f"service::{svc['id']}::p{idx}",
+                        text=piece,
+                        scheme_id=svc["id"],
+                        scheme_name=svc["title"],
+                        department=svc["department"],
+                        category=svc["service_group"],
+                        government_level="State" if states == ["Karnataka"] else "Central",
+                        state_applicability=states,
+                        source_url=primary_url,
+                        document_title=svc["title"],
+                        page_number=1,
+                        last_verified_at=svc["last_verified_at"],
+                    )
+                )
     return chunks
 
 

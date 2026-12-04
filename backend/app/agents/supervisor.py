@@ -19,14 +19,20 @@ from app.db.models import AgentExecution, Recommendation, UploadedDocument
 
 
 def _route_after_intent(state: SevaSetuAgentState) -> str:
-    if state.get("needs_clarification"):
+    if state.get("needs_clarification") or state.get("unsupported_request"):
         return "guidance"
     return "discovery"
 
 
 def _route_after_discovery(state: SevaSetuAgentState) -> str:
-    if not state.get("discovered_schemes") and not state.get("discovered_portals"):
+    if (
+        not state.get("discovered_schemes")
+        and not state.get("discovered_portals")
+        and not state.get("discovered_services")
+    ):
         return "guidance"
+    if not state.get("discovered_schemes"):
+        return "verification"
     return "eligibility"
 
 
@@ -55,6 +61,7 @@ def build_supervisor_graph(db: Session):
         _route_after_discovery,
         {
             "guidance": "guidance",
+            "verification": "verification",
             "eligibility": "eligibility",
         },
     )
@@ -73,6 +80,7 @@ def run_multi_agent_workflow(
     user_id: Optional[str] = None,
     existing_profile: Optional[Dict[str, Any]] = None,
     save_recommendations: bool = True,
+    conversation_history: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Execute the full LangGraph supervisor workflow and persist execution traces."""
     run_id = str(uuid.uuid4())
@@ -94,6 +102,7 @@ def run_multi_agent_workflow(
         "language": language,
         "existing_profile": existing_profile or {},
         "uploaded_doc_names": uploaded_doc_names,
+        "conversation_history": conversation_history or [],
         "traces": [],
         "errors": [],
     }
@@ -168,9 +177,11 @@ def run_multi_agent_workflow(
         "extracted_profile": final_state.get("extracted_profile", {}),
         "missing_information": final_state.get("missing_information", []),
         "follow_up_questions": final_state.get("follow_up_questions", []),
+        "quick_replies": final_state.get("quick_replies", []),
         "needs_clarification": bool(final_state.get("needs_clarification")),
         "recommendations": final_state.get("final_recommendations", []),
         "connected_portals": final_state.get("connected_portals", []),
+        "service_guides": final_state.get("service_guides", []),
         "roadmap_summary": final_state.get("roadmap_summary", ""),
         "uncertainties": final_state.get("uncertainties", []),
         "citations": final_state.get("citations", []),

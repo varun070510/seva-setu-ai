@@ -3,6 +3,7 @@ from __future__ import annotations
 import threading
 import uuid
 from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
@@ -11,6 +12,7 @@ from qdrant_client.models import (
     Filter,
     MatchAny,
     MatchValue,
+    PayloadSchemaType,
     PointStruct,
     VectorParams,
 )
@@ -29,8 +31,10 @@ def get_qdrant_client() -> QdrantClient:
         if _qdrant_client is None:
             settings = get_settings()
             if settings.QDRANT_URL:
+                parsed_url = urlparse(settings.QDRANT_URL)
                 _qdrant_client = QdrantClient(
                     url=settings.QDRANT_URL,
+                    port=parsed_url.port,
                     api_key=settings.QDRANT_API_KEY or None,
                     timeout=15.0,
                 )
@@ -73,6 +77,16 @@ def ensure_collection(vector_size: int, recreate: bool = False) -> str:
                 collection_name=collection,
                 vectors_config=VectorParams(size=vector_size, distance=Distance.COSINE),
             )
+        if settings.QDRANT_URL:
+            for field_name in ("state_applicability", "category", "government_level"):
+                try:
+                    client.create_payload_index(
+                        collection_name=collection,
+                        field_name=field_name,
+                        field_schema=PayloadSchemaType.KEYWORD,
+                    )
+                except Exception:
+                    pass
     return collection
 
 

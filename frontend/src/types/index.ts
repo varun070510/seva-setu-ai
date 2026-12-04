@@ -15,6 +15,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  role?: string;
   preferred_language: SupportedLanguage;
   consent_given: boolean;
   consent_timestamp?: string;
@@ -219,9 +220,26 @@ export interface AgentRunResponse {
   extracted_profile: Record<string, unknown>;
   missing_information: string[];
   follow_up_questions: string[];
+  quick_replies?: string[];
   needs_clarification: boolean;
   recommendations: SchemeGuidanceItem[];
   connected_portals?: ConnectedPortalItem[];
+  service_guides?: Array<{
+    id: string;
+    title: string;
+    department: string;
+    jurisdiction: string;
+    direct_answer: string;
+    required_documents?: string[];
+    steps?: string[];
+    eligibility_conditions?: string[];
+    fees_and_timeline?: string;
+    status_check_guide?: string;
+    official_links?: Array<{ label: string; url: string }>;
+    notes?: string[];
+    source_url: string;
+    last_verified_at: string;
+  }>;
   roadmap_summary: string;
   uncertainties: string[];
   citations: SourceCitation[];
@@ -304,4 +322,102 @@ export interface DemoScenario {
   profile: Record<string, unknown>;
   expected_schemes: string[];
   expected_behavior: string;
+}
+
+export type NotificationFrequency = "immediate" | "daily_digest" | "weekly_digest";
+
+export interface NotificationPreference {
+  id: string;
+  user_id: string;
+  email_enabled: boolean;
+  new_scheme_alerts: boolean;
+  scheme_update_alerts: boolean;
+  deadline_reminders: boolean;
+  incomplete_application_reminders: boolean;
+  preferred_frequency: NotificationFrequency;
+  email_provider_configured: boolean;
+  email_provider: string;
+  updated_at: string;
+}
+
+export interface NotificationLogItem {
+  id: string;
+  user_id: string;
+  scheme_id?: string | null;
+  scheme_name?: string | null;
+  application_progress_id?: string | null;
+  notification_type: string;
+  subject: string;
+  summary_text: string;
+  delivery_status: string;
+  provider_name?: string | null;
+  provider_message_id?: string | null;
+  error_message?: string | null;
+  retry_count: number;
+  max_retries: number;
+  is_read: boolean;
+  sent_at?: string | null;
+  created_at: string;
+}
+
+export interface SchemeUpdateItem {
+  id: string;
+  scheme_id?: string | null;
+  scheme_name: string;
+  update_type: string;
+  previous_data: Record<string, unknown>;
+  updated_data: Record<string, unknown>;
+  source_url: string;
+  published_at?: string | null;
+  verification_status: string;
+  detected_at: string;
+  verified_at?: string | null;
+  reviewer_notes?: string | null;
+}
+
+export interface ScheduledReminderItem {
+  id: string;
+  user_id: string;
+  scheme_id: string;
+  scheme_name?: string | null;
+  application_url?: string | null;
+  application_progress_id?: string | null;
+  application_status?: string | null;
+  reminder_type: string;
+  scheduled_at: string;
+  status: string;
+  dismissed_at?: string | null;
+  sent_at?: string | null;
+  created_at: string;
+}
+
+export interface NotificationCenterData {
+  unread_count: number;
+  recent_notifications: NotificationLogItem[];
+  new_scheme_alerts: SchemeUpdateItem[];
+  upcoming_deadlines: Array<{
+    scheme_id: string;
+    scheme_name: string;
+    application_close_date?: string | null;
+    application_deadline?: string | null;
+    deadline_timezone: string;
+    deadline_extended: boolean;
+    application_url: string;
+    last_verified_at: string;
+  }>;
+  incomplete_reminders: ScheduledReminderItem[];
+  preferences: NotificationPreference;
+}
+
+export interface TestEmailResult {
+  is_test_email: boolean;
+  delivered: boolean;
+  delivery_status: string;
+  provider_name: string;
+  provider_configured: boolean;
+  provider_message_id?: string | null;
+  message: string;
+  preview_html?: string | null;
+  preview_text?: string | null;
+  notification: NotificationLogItem;
 }

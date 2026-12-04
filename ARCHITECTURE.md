@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 ### Agent Responsibilities
-1. **Intent Agent (`intent_agent.py`)**: Uses Gemini structured outputs / Ollama / deterministic multilingual NLP to extract `intent`, `target_categories`, `age`, `state`, `district`, `occupation`, `education`, `annual_income`, and explicit boolean flags. Flags missing core attributes (`needs_clarification=True`) and produces follow-up questions in English, Kannada, or Hindi.
+1. **Intent Agent (`intent_agent.py`)**: Uses Groq (`qwen/qwen3.8-27b`) / optional Gemini fallback / Ollama / deterministic multilingual NLP to extract `intent`, `target_categories`, `age`, `state`, `district`, `occupation`, `education`, `annual_income`, and explicit boolean flags. Flags missing core attributes (`needs_clarification=True`) and produces follow-up questions in English, Kannada, or Hindi.
 2. **Scheme Discovery Agent (`discovery_agent.py`)**: Queries Qdrant (`retrieve_scheme_evidence`) with metadata filters (`state_applicability`, `category`) and prioritizes `.gov.in` / `.nic.in` sources.
 3. **Eligibility Agent (`eligibility_agent.py`)**: Executes deterministic Python rule evaluation (`PASS` / `FAIL` / `UNKNOWN`) comparing normalized profile data against `EligibilityRule` rows. Never infers missing fields.
 4. **Document Agent (`document_agent.py`)**: Loads verified `RequiredDocument` lists per eligible/pending scheme, cross-checks uploaded citizen documents, and lists official issuing authorities (`obtain_from`).

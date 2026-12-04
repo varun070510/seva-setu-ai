@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   Activity,
+  Bell,
   Bot,
   CheckCircle2,
   ClipboardList,
@@ -17,25 +18,40 @@ import {
   User,
   X,
 } from "lucide-react";
+import { api } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
-import { t } from "../../i18n/translations";
-import { SupportedLanguage } from "../../types";
+import { t, tr } from "../../i18n/translations";
+import { NotificationCenterData, SupportedLanguage } from "../../types";
 import { Button } from "../ui/primitives";
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, language, setLanguage, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [bellOpen, setBellOpen] = useState(false);
+  const [notifPreview, setNotifPreview] = useState<NotificationCenterData | null>(null);
+
+  useEffect(() => {
+    if (!user) {
+      setNotifPreview(null);
+      return;
+    }
+    api
+      .get<NotificationCenterData>("/api/notifications")
+      .then((res) => setNotifPreview(res.data))
+      .catch(() => {});
+  }, [user]);
 
   const navItems = [
     { to: "/dashboard", label: t(language, "navDashboard"), icon: LayoutDashboard },
     { to: "/assistant", label: t(language, "navAssistant"), icon: Bot },
     { to: "/schemes", label: t(language, "navSchemes"), icon: Compass },
-    { to: "/portals", label: "Gov Portals & APIs", icon: Landmark },
+    { to: "/portals", label: t(language, "navPortals"), icon: Landmark },
     { to: "/eligibility", label: t(language, "navEligibility"), icon: CheckCircle2 },
     { to: "/documents", label: t(language, "navDocuments"), icon: FileSearch },
     { to: "/tracker", label: t(language, "navTracker"), icon: ClipboardList },
     { to: "/inspector", label: t(language, "navInspector"), icon: Activity },
+    { to: "/notifications/settings", label: t(language, "navNotifications"), icon: Bell },
     { to: "/profile", label: t(language, "navProfile"), icon: User },
     { to: "/settings", label: t(language, "navSettings"), icon: Settings },
   ];
@@ -68,7 +84,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   {t(language, "brand")}
                 </div>
                 <div className="hidden text-[11px] font-medium text-slate-500 sm:block">
-                  One Citizen. Every Service.
+                  {t(language, "taglineShort") || tr(language, "One Citizen. Every Service.", "ಒಬ್ಬ ನಾಗರಿಕ. ಪ್ರತಿಯೊಂದು ಸೇವೆ.", "एक नागरिक। हर सेवा।")}
                 </div>
               </div>
             </Link>
@@ -91,7 +107,64 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </div>
 
             {user ? (
-              <div className="flex items-center gap-2">
+              <div className="relative flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setBellOpen(!bellOpen)}
+                  aria-label={tr(language, "Notifications", "ಅಧಿಸೂಚನೆಗಳು", "सूचनाएँ")}
+                  className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                >
+                  <Bell className="h-4 w-4 text-[#0F2744]" />
+                  {notifPreview && notifPreview.unread_count > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-teal-600 px-1 text-[10px] font-bold text-white">
+                      {notifPreview.unread_count > 9 ? "9+" : notifPreview.unread_count}
+                    </span>
+                  )}
+                </button>
+                {bellOpen && (
+                  <div className="absolute right-0 top-11 z-50 w-80 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+                    <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-2">
+                      <span className="text-xs font-bold text-[#0F2744]">
+                        {tr(language, "Notifications & Reminders", "ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು", "सूचनाएँ व अनुस्मारक")}
+                      </span>
+                      <Link
+                        to="/notifications/settings"
+                        onClick={() => setBellOpen(false)}
+                        className="text-[11px] font-semibold text-teal-700 hover:underline"
+                      >
+                        {tr(language, "Settings", "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", "सेटिंग्स")}
+                      </Link>
+                    </div>
+                    <div className="max-h-64 space-y-2 overflow-y-auto text-xs">
+                      {!notifPreview || notifPreview.recent_notifications.length === 0 ? (
+                        <p className="py-4 text-center text-slate-500">
+                          {tr(language, "No notifications yet.", "ಇನ್ನೂ ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ.", "अभी कोई सूचना नहीं है।")}
+                        </p>
+                      ) : (
+                        notifPreview.recent_notifications.slice(0, 4).map((n) => (
+                          <div
+                            key={n.id}
+                            className={`rounded-lg border p-2 ${
+                              n.is_read ? "border-slate-100 bg-slate-50/70" : "border-teal-200 bg-teal-50/50"
+                            }`}
+                          >
+                            <div className="font-semibold text-[#0F2744] line-clamp-1">{n.subject}</div>
+                            <div className="text-[11px] text-slate-500 line-clamp-1">{n.delivery_status}</div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                    <div className="mt-2 border-t border-slate-100 pt-2 text-center">
+                      <Link
+                        to="/dashboard#notifications"
+                        onClick={() => setBellOpen(false)}
+                        className="text-xs font-semibold text-blue-700 hover:underline"
+                      >
+                        {tr(language, "Open Notification Center", "ಅಧಿಸೂಚನೆ ಕೇಂದ್ರ ತೆರೆಯಿರಿ", "सूचना केंद्र खोलें")} →
+                      </Link>
+                    </div>
+                  </div>
+                )}
                 <Link
                   to="/profile"
                   className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:flex"

@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -191,3 +192,133 @@ def test_supabase_database_url_normalization():
 
     local_sqlite = "sqlite:///./sevasetu_dev.db"
     assert normalize_database_url(local_sqlite) == local_sqlite
+
+
+def test_groq_provider_intent_and_guidance_success(monkeypatch):
+    from app.agents.llm_provider import LLMOrchestratorClient
+
+    llm = LLMOrchestratorClient()
+    monkeypatch.setattr(llm.settings, "GROQ_API_KEY", "gsk-mock-test-key")
+    monkeypatch.setattr(llm.settings, "GROQ_MODEL", "qwen/qwen3.8-27b")
+    monkeypatch.setattr(llm.settings, "GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+    monkeypatch.setattr(llm.settings, "GEMINI_API_KEY", "")
+
+    calls = []
+
+    class _FakeResponse:
+        def __init__(self, payload: dict):
+            self._payload = payload
+            self.status_code = 200
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return self._payload
+
+    class _FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            return False
+
+        def post(self, url: str, headers: dict = None, json: dict = None):
+            calls.append({"url": url, "headers": headers or {}, "json": json or {}})
+            if (json or {}).get("response_format", {}).get("type") == "json_object":
+                return _FakeResponse(
+                    {
+                        "choices": [
+                            {
+                                "message": {
+                                    "content": '{"intent": "aadhaar_service", "target_categories": ["identity_documents"], "state": "Karnataka"}'
+                                }
+                            }
+                        ]
+                    }
+                )
+            return _FakeResponse(
+                {
+                    "choices": [
+                        {
+                            "message": {
+                                "content": "**Direct Answer**\nVisit https://myaadhaar.uidai.gov.in/ for Aadhaar address update."
+                            }
+                        }
+                    ]
+                }
+            )
+
+    monkeypatch.setattr(httpx, "Client", _FakeClient)
+
+    extracted, provider_used = llm.extract_intent_structured(
+        "How do I update my Aadhaar address in Karnataka?",
+        existing_profile={},
+    )
+    assert provider_used == "groq:qwen/qwen3.8-27b"
+    assert extracted.intent == "aadhaar_service"
+    assert extracted.state == "Karnataka"
+
+    summary, summary_provider = llm.synthesize_guidance_summary(
+        language="en",
+        user_message="How do I update my Aadhaar address?",
+        profile={"state": "Karnataka"},
+        recommendations=[],
+        uncertainties=[],
+        provider_hint=provider_used,
+        connected_portals=[],
+        service_guides=[],
+    )
+    assert summary_provider == "groq:qwen/qwen3.8-27b"
+    assert "Direct Answer" in summary
+    assert len(calls) == 2
+    assert calls[0]["url"] == "https://api.groq.com/openai/v1/chat/completions"
+    assert calls[0]["headers"]["Authorization"] == "Bearer gsk-mock-test-key"
+    assert calls[0]["json"]["model"] == "qwen/qwen3.8-27b"
+
+
+def test_groq_error_falls_back_gracefully(monkeypatch):
+    from app.agents.llm_provider import LLMOrchestratorClient
+
+    llm = LLMOrchestratorClient()
+    monkeypatch.setattr(llm.settings, "GROQ_API_KEY", "gsk-mock-test-key")
+    monkeypatch.setattr(llm.settings, "GEMINI_API_KEY", "")
+
+    class _FailingClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            return False
+
+        def post(self, url: str, headers: dict = None, json: dict = None):
+            raise httpx.ConnectError("mock offline")
+
+    monkeypatch.setattr(httpx, "Client", _FailingClient)
+
+    extracted, provider_used = llm.extract_intent_structured(
+        "Need documents to update Aadhaar address in Karnataka",
+        existing_profile={},
+    )
+    assert provider_used == "deterministic-nlp-fallback"
+    assert extracted.intent == "aadhaar_service"
+    assert extracted.state == "Karnataka"
+
+    summary, summary_provider = llm.synthesize_guidance_summary(
+        language="en",
+        user_message="Need documents to update Aadhaar address",
+        profile={"state": "Karnataka"},
+        recommendations=[],
+        uncertainties=[],
+        provider_hint=provider_used,
+        connected_portals=[],
+        service_guides=[],
+    )
+    assert summary_provider == "deterministic-nlp-fallback"
+    assert "Direct Answer" in summary

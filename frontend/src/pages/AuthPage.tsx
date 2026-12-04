@@ -2,18 +2,19 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ShieldCheck, UserPlus, LogIn } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { tr } from "../i18n/translations";
 import { SupportedLanguage } from "../types";
 import { Alert, Button, Card, CardContent, Input, Select } from "../components/ui/primitives";
 
 export const AuthPage: React.FC = () => {
-  const { login, register } = useAuth();
+  const { login, register, language } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"login" | "register">("login");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [preferredLanguage, setPreferredLanguage] = useState<SupportedLanguage>("en");
+  const [preferredLanguage, setPreferredLanguage] = useState<SupportedLanguage>(language);
   const [consentGiven, setConsentGiven] = useState(false);
 
   const [loading, setLoading] = useState(false);
@@ -23,7 +24,14 @@ export const AuthPage: React.FC = () => {
     e.preventDefault();
     setError(null);
     if (mode === "register" && !consentGiven) {
-      setError("Please confirm explicit consent to store your citizen profile and scheme tracking data.");
+      setError(
+        tr(
+          language,
+          "Please confirm explicit consent to store your citizen profile and scheme tracking data.",
+          "ನಿಮ್ಮ ನಾಗರಿಕ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಯೋಜನೆ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲು ದಯವಿಟ್ಟು ಒಪ್ಪಿಗೆ ನೀಡಿ.",
+          "अपनी नागरिक प्रोफ़ाइल और योजना डेटा सहेजने हेतु कृपया सहमति की पुष्टि करें।"
+        )
+      );
       return;
     }
 
@@ -47,12 +55,35 @@ export const AuthPage: React.FC = () => {
         setError(detail);
       } else if (Array.isArray(detail) && detail.length > 0) {
         setError(detail.map((d: any) => d?.msg || "Invalid input").join("; "));
+      } else if (err?.response?.status >= 500 && !err?.response?.data?.detail) {
+        setError(
+          tr(
+            language,
+            "Cannot reach the backend API at port 8000. Please verify the FastAPI server is running.",
+            "ಪೋರ್ಟ್ 8000 ರಲ್ಲಿ ಬ್ಯಾಕೆಂಡ್ API ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. FastAPI ಸರ್ವರ್ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಪರಿಶೀಲಿಸಿ.",
+            "पोर्ट 8000 पर बैकएंड API से संपर्क नहीं हो सका। कृपया FastAPI सर्वर चालू होने की जांच करें।"
+          )
+        );
       } else if (err?.response?.status >= 500) {
-        setError(`Backend server error (HTTP ${err.response.status}). Check that FastAPI is running on port 8000.`);
+        setError(`Backend server error (HTTP ${err.response.status}).`);
       } else if (err?.request && !err?.response) {
-        setError("Cannot reach the backend API at port 8000. Please verify the FastAPI server is running.");
+        setError(
+          tr(
+            language,
+            "Cannot reach the backend API at port 8000. Please verify the FastAPI server is running.",
+            "ಪೋರ್ಟ್ 8000 ರಲ್ಲಿ ಬ್ಯಾಕೆಂಡ್ API ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. FastAPI ಸರ್ವರ್ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಪರಿಶೀಲಿಸಿ.",
+            "पोर्ट 8000 पर बैकएंड API से संपर्क नहीं हो सका। कृपया FastAPI सर्वर चालू होने की जांच करें।"
+          )
+        );
       } else {
-        setError("Authentication failed. Please check your details.");
+        setError(
+          tr(
+            language,
+            "Authentication failed. Please check your details.",
+            "ದೃಢೀಕರಣ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+            "प्रमाणीकरण विफल रहा। कृपया अपना विवरण जांचें।"
+          )
+        );
       }
     } finally {
       setLoading(false);
@@ -65,11 +96,13 @@ export const AuthPage: React.FC = () => {
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0F2744]">
             <ArrowLeft className="h-4 w-4" />
-            Back to Home
+            {tr(language, "Back to Home", "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ", "होम पेज पर लौटें")}
           </Link>
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-teal-600" />
-            <span className="font-extrabold text-[#0F2744]">SEVA SETU AI</span>
+            <span className="font-extrabold text-[#0F2744]">
+              {tr(language, "SEVA SETU AI", "ಸೇವಾ ಸೇತು AI", "सेवा सेतु AI")}
+            </span>
           </div>
         </div>
 
@@ -87,7 +120,7 @@ export const AuthPage: React.FC = () => {
                 }`}
               >
                 <LogIn className="h-4 w-4" />
-                Sign In
+                {tr(language, "Sign In", "ಸೈನ್ ಇನ್", "लॉग इन")}
               </button>
               <button
                 type="button"
@@ -100,7 +133,7 @@ export const AuthPage: React.FC = () => {
                 }`}
               >
                 <UserPlus className="h-4 w-4" />
-                Register
+                {tr(language, "Register", "ನೋಂದಣಿ", "पंजीकरण")}
               </button>
             </div>
 
@@ -110,20 +143,20 @@ export const AuthPage: React.FC = () => {
               {mode === "register" && (
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Full Name
+                    {tr(language, "Full Name", "ಪೂರ್ಣ ಹೆಸರು", "पूरा नाम")}
                   </label>
                   <Input
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g., Aarav Kumar"
+                    placeholder={tr(language, "e.g., Aarav Kumar", "ಉದಾ: ಆರವ್ ಕುಮಾರ್", "उदा: आरव कुमार")}
                   />
                 </div>
               )}
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Email Address
+                  {tr(language, "Email Address", "ಇಮೇಲ್ ವಿಳಾಸ", "ईमेल पता")}
                 </label>
                 <Input
                   type="email"
@@ -136,7 +169,7 @@ export const AuthPage: React.FC = () => {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Password
+                  {tr(language, "Password", "ಪಾಸ್‌ವರ್ಡ್", "पासवर्ड")}
                 </label>
                 <Input
                   type="password"
@@ -144,7 +177,7 @@ export const AuthPage: React.FC = () => {
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 6 characters"
+                  placeholder={tr(language, "Minimum 6 characters", "ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು", "न्यूनतम 6 अक्षर")}
                 />
               </div>
 
@@ -152,15 +185,15 @@ export const AuthPage: React.FC = () => {
                 <>
                   <div>
                     <label className="mb-1 block text-xs font-semibold text-slate-700">
-                      Preferred Language
+                      {tr(language, "Preferred Language", "ಆದ್ಯತೆಯ ಭಾಷೆ", "पसंदीदा भाषा")}
                     </label>
                     <Select
                       value={preferredLanguage}
                       onChange={(e) => setPreferredLanguage(e.target.value as SupportedLanguage)}
                     >
                       <option value="en">English</option>
-                      <option value="kn">Kannada (ಕನ್ನಡ)</option>
-                      <option value="hi">Hindi (हिन्दी)</option>
+                      <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                      <option value="hi">हिन्दी (Hindi)</option>
                     </Select>
                   </div>
 
@@ -172,7 +205,12 @@ export const AuthPage: React.FC = () => {
                       className="mt-0.5 h-4 w-4 rounded border-slate-300 text-teal-600"
                     />
                     <span>
-                      I consent to SEVA SETU AI storing my synthetic/non-sensitive profile, scheme recommendations, and self-tracked progress. No Aadhaar or bank numbers are required, and I can delete my data at any time.
+                      {tr(
+                        language,
+                        "I consent to SEVA SETU AI storing my non-sensitive profile, scheme recommendations, and self-tracked progress. No Aadhaar or bank numbers are required, and I can delete my data at any time.",
+                        "ನನ್ನ ಪ್ರೊಫೈಲ್, ಯೋಜನೆ ಶಿಫಾರಸುಗಳು ಮತ್ತು ಸ್ವಯಂ-ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ ಪ್ರಗತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲು ಸೇವಾ ಸೇತು AI ಗೆ ನಾನು ಒಪ್ಪಿಗೆ ನೀಡುತ್ತೇನೆ. ಆಧಾರ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ಸಂಖ್ಯೆಗಳು ಬೇಕಾಗಿಲ್ಲ ಮತ್ತು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಡೇಟಾವನ್ನು ಅಳಿಸಬಹುದು.",
+                        "मैं सेवा सेतु AI को अपनी प्रोफ़ाइल, योजना अनुशंसाएँ और स्व-ट्रैक की गई प्रगति सहेजने की सहमति देता हूँ। आधार या बैंक संख्या की आवश्यकता नहीं है, और मैं कभी भी डेटा हटा सकता हूँ।"
+                      )}
                     </span>
                   </label>
                 </>
@@ -180,10 +218,10 @@ export const AuthPage: React.FC = () => {
 
               <Button type="submit" className="w-full" size="lg" disabled={loading}>
                 {loading
-                  ? "Processing..."
+                  ? tr(language, "Processing...", "ಪ್ರಕ್ರಿಯೆ ನಡೆಯುತ್ತಿದೆ...", "प्रक्रिया जारी है...")
                   : mode === "login"
-                  ? "Sign In to Platform"
-                  : "Create Citizen Account"}
+                  ? tr(language, "Sign In to Platform", "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ", "प्लेटफ़ॉर्म में लॉग इन करें")
+                  : tr(language, "Create Citizen Account", "ನಾಗರಿಕ ಖಾತೆ ರಚಿಸಿ", "नागरिक खाता बनाएँ")}
               </Button>
             </form>
           </CardContent>

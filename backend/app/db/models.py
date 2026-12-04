@@ -38,6 +38,7 @@ class User(Base):
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), default="citizen", nullable=False)
     preferred_language: Mapped[str] = mapped_column(String(10), default="en", nullable=False)
     consent_given: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     consent_timestamp: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -56,6 +57,15 @@ class User(Base):
         back_populates="user", cascade="all, delete-orphan"
     )
     documents: Mapped[List["UploadedDocument"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    notification_preferences: Mapped[Optional["NotificationPreference"]] = relationship(
+        back_populates="user", uselist=False, cascade="all, delete-orphan"
+    )
+    notification_logs: Mapped[List["NotificationLog"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    scheduled_reminders: Mapped[List["ScheduledReminder"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 
@@ -109,6 +119,11 @@ class Scheme(Base):
     benefits: Mapped[str] = mapped_column(Text, nullable=False)
     application_process: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     application_deadline: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    application_open_date: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    application_close_date: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    deadline_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    deadline_timezone: Mapped[str] = mapped_column(String(64), default="Asia/Kolkata", nullable=False)
+    deadline_extended: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     application_url: Mapped[str] = mapped_column(String(500), nullable=False)
     source_url: Mapped[str] = mapped_column(String(500), nullable=False)
     last_verified_at: Mapped[str] = mapped_column(String(40), nullable=False)
@@ -124,6 +139,15 @@ class Scheme(Base):
         back_populates="scheme", cascade="all, delete-orphan"
     )
     progress_items: Mapped[List["ApplicationProgress"]] = relationship(
+        back_populates="scheme", cascade="all, delete-orphan"
+    )
+    scheme_updates: Mapped[List["SchemeUpdate"]] = relationship(
+        back_populates="scheme", cascade="all, delete-orphan"
+    )
+    notification_logs: Mapped[List["NotificationLog"]] = relationship(
+        back_populates="scheme", cascade="all, delete-orphan"
+    )
+    scheduled_reminders: Mapped[List["ScheduledReminder"]] = relationship(
         back_populates="scheme", cascade="all, delete-orphan"
     )
 
@@ -324,3 +348,127 @@ class ConsentRecord(Base):
     status: Mapped[str] = mapped_column(String(30), default="granted", nullable=False)  # granted | revoked
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     revoked_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class NotificationPreference(Base):
+    __tablename__ = "notification_preferences"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), unique=True, index=True, nullable=False
+    )
+    email_enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    new_scheme_alerts: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    scheme_update_alerts: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    deadline_reminders: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    incomplete_application_reminders: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    preferred_frequency: Mapped[str] = mapped_column(
+        String(20), default="immediate", nullable=False
+    )  # immediate | daily_digest | weekly_digest
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False
+    )
+
+    user: Mapped["User"] = relationship(back_populates="notification_preferences")
+
+
+class SchemeUpdate(Base):
+    __tablename__ = "scheme_updates"
+    __table_args__ = (
+        Index("ix_scheme_updates_status_detected", "verification_status", "detected_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    scheme_id: Mapped[Optional[str]] = mapped_column(
+        String(80), ForeignKey("schemes.id", ondelete="CASCADE"), index=True, nullable=True
+    )
+    scheme_name: Mapped[str] = mapped_column(String(255), index=True, nullable=False)
+    update_type: Mapped[str] = mapped_column(
+        String(50), index=True, nullable=False
+    )  # new_scheme | deadline_update | deadline_extension | eligibility_change | documents_change | portal_update
+    previous_data: Mapped[Any] = mapped_column(JSON, nullable=False, default=dict)
+    updated_data: Mapped[Any] = mapped_column(JSON, nullable=False, default=dict)
+    source_url: Mapped[str] = mapped_column(String(500), nullable=False)
+    published_at: Mapped[Optional[str]] = mapped_column(String(60), nullable=True)
+    verification_status: Mapped[str] = mapped_column(
+        String(30), index=True, default="NEEDS_REVIEW", nullable=False
+    )  # NEEDS_REVIEW | VERIFIED | REJECTED
+    detected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    verified_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    reviewer_notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+
+    scheme: Mapped[Optional["Scheme"]] = relationship(back_populates="scheme_updates")
+
+
+class NotificationLog(Base):
+    __tablename__ = "notification_logs"
+    __table_args__ = (
+        UniqueConstraint("user_id", "deduplication_key", name="uq_notification_log_user_dedup"),
+        Index("ix_notification_logs_user_created", "user_id", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    scheme_id: Mapped[Optional[str]] = mapped_column(
+        String(80), ForeignKey("schemes.id", ondelete="CASCADE"), index=True, nullable=True
+    )
+    application_progress_id: Mapped[Optional[str]] = mapped_column(
+        String(36), ForeignKey("application_progress.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    notification_type: Mapped[str] = mapped_column(
+        String(50), index=True, nullable=False
+    )  # new_scheme | scheme_update | upcoming_deadline | deadline_extension | incomplete_application | test_email
+    subject: Mapped[str] = mapped_column(String(300), nullable=False)
+    summary_text: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    delivery_status: Mapped[str] = mapped_column(
+        String(40), index=True, default="queued", nullable=False
+    )  # queued | sent | retrying | failed | skipped_unconfigured | skipped_preferences | rate_limited
+    provider_name: Mapped[Optional[str]] = mapped_column(String(40), nullable=True)
+    provider_message_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    retry_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    max_retries: Mapped[int] = mapped_column(Integer, default=3, nullable=False)
+    next_retry_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    deduplication_key: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    is_read: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    sent_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    user: Mapped["User"] = relationship(back_populates="notification_logs")
+    scheme: Mapped[Optional["Scheme"]] = relationship(back_populates="notification_logs")
+
+
+class ScheduledReminder(Base):
+    __tablename__ = "scheduled_reminders"
+    __table_args__ = (
+        UniqueConstraint("user_id", "deduplication_key", name="uq_scheduled_reminder_user_dedup"),
+        Index("ix_scheduled_reminders_status_due", "status", "scheduled_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    scheme_id: Mapped[str] = mapped_column(
+        String(80), ForeignKey("schemes.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    application_progress_id: Mapped[Optional[str]] = mapped_column(
+        String(36), ForeignKey("application_progress.id", ondelete="CASCADE"), index=True, nullable=True
+    )
+    reminder_type: Mapped[str] = mapped_column(
+        String(50), nullable=False
+    )  # incomplete_first | deadline_approaching | deadline_final | deadline_extension
+    scheduled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True, nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(30), index=True, default="pending", nullable=False
+    )  # pending | sent | cancelled | dismissed | failed | skipped
+    deduplication_key: Mapped[str] = mapped_column(String(255), nullable=False)
+    dismissed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    sent_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    user: Mapped["User"] = relationship(back_populates="scheduled_reminders")
+    scheme: Mapped["Scheme"] = relationship(back_populates="scheduled_reminders")

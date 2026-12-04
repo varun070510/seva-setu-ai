@@ -1,0 +1,466 @@
+[
+  {
+    "id": "aadhaar-address-update",
+    "service_group": "aadhaar",
+    "sub_type": "address",
+    "title": "Aadhaar Address Update",
+    "department": "Unique Identification Authority of India (UIDAI)",
+    "jurisdiction": "All India",
+    "keywords": ["aadhaar", "address", "update", "change", "poa", "myaadhaar", "residence", "shift"],
+    "direct_answer": "You can update your Aadhaar address **online** through the official myAadhaar portal (`https://myaadhaar.uidai.gov.in/`) if your mobile number is already linked to Aadhaar, or **in person** at an Aadhaar Seva Kendra / Permanent Enrolment Centre.",
+    "required_documents": [
+      "Any one valid Proof of Address (PoA) carrying your name and the new address (such as Passport, Bank Statement/Passbook, Post Office Account Statement, Ration Card, Voter ID, Driving Licence, Government Photo ID, or recent Electricity/Water/Gas/Telephone bill not older than 3 months, or registered Rent/Lease/Sale Agreement).",
+      "For Head of Family (HoF) based address update online: Proof of Relationship document and HoF consent."
+    ],
+    "steps": [
+      "For online update: Go to https://myaadhaar.uidai.gov.in/ and log in with your Aadhaar number and mobile OTP.",
+      "Select 'Address Update', enter the new address details carefully, and upload a clear scan of a valid Proof of Address (PoA) document.",
+      "Review details, pay the applicable fee if prompted, and save the Service Request Number (SRN) to track status.",
+      "For offline update (or if mobile is not linked): Book an appointment at https://appointments.uidai.gov.in/ and visit your nearest Aadhaar Seva Kendra with original PoA document."
+    ],
+    "eligibility_conditions": [
+      "Online address update requires an active mobile number already linked to your Aadhaar for OTP login.",
+      "Supporting document must clearly contain your name matching Aadhaar and the complete new address."
+    ],
+    "fees_and_timeline": "UIDAI official charge at an Aadhaar Seva Kendra / Enrolment Centre: ₹75 for demographic update (or free if combined with a biometric update). Document Update (PoI/PoA re-validation) on myAadhaar portal is free until June 14, 2027 (verify current online address update fee directly on myaadhaar.uidai.gov.in at checkout).",
+    "official_links": [
+      {"label": "myAadhaar Self-Service Portal", "url": "https://myaadhaar.uidai.gov.in/"},
+      {"label": "UIDAI Official Portal", "url": "https://uidai.gov.in/"},
+      {"label": "Book Aadhaar Seva Kendra Appointment", "url": "https://appointments.uidai.gov.in/"}
+    ],
+    "status_check_guide": "Visit https://myaadhaar.uidai.gov.in/ -> 'Check Enrolment & Update Status' and enter your SRN or 14-digit Enrolment ID + date/time stamp.",
+    "notes": [
+      "Never share OTPs or Aadhaar copies on unofficial websites.",
+      "Address update has no strict lifetime cap unlike Name, Date of Birth, or Gender."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "aadhaar-name-update",
+    "service_group": "aadhaar",
+    "sub_type": "name",
+    "title": "Aadhaar Name Update / Correction",
+    "department": "Unique Identification Authority of India (UIDAI)",
+    "jurisdiction": "All India",
+    "keywords": ["aadhaar", "name", "spelling", "correction", "change", "marriage", "poi", "gazette"],
+    "direct_answer": "Aadhaar Name updates or spelling corrections require visiting an **Aadhaar Seva Kendra / Permanent Enrolment Centre** in person with an original Proof of Identity (PoI). UIDAI limits name updates to a maximum of **2 times in a lifetime**.",
+    "required_documents": [
+      "Valid Proof of Identity (PoI) carrying your photo and the exact desired name (e.g., Indian Passport, PAN Card, Voter ID, Driving Licence, or Government Photo ID).",
+      "For complete name change / post-marriage change: Gazette Notification or Marriage Certificate along with valid PoI."
+    ],
+    "steps": [
+      "Book an appointment online at https://appointments.uidai.gov.in/ or locate a nearby Aadhaar Seva Kendra.",
+      "Carry your original supporting Proof of Identity (PoI) document to the centre.",
+      "Complete biometric verification and review the operator's typed entry on screen before final submission.",
+      "Pay the prescribed fee and collect the acknowledgement slip containing the Update Request Number (URN) to track status."
+    ],
+    "eligibility_conditions": [
+      "Maximum lifetime limit: Name can be updated up to **2 times** in a lifetime under standard UIDAI rules.",
+      "If the 2-time limit is exhausted, exceptional approval must be requested from the UIDAI Regional Office with supporting legal documentation."
+    ],
+    "fees_and_timeline": "₹75 at an Aadhaar Seva Kendra / Enrolment Centre for demographic update (free if processed together with a biometric update). Status can be tracked using the URN on myaadhaar.uidai.gov.in.",
+    "official_links": [
+      {"label": "UIDAI Official Portal", "url": "https://uidai.gov.in/"},
+      {"label": "Book Aadhaar Seva Kendra Appointment", "url": "https://appointments.uidai.gov.in/"},
+      {"label": "Track Status on myAadhaar", "url": "https://myaadhaar.uidai.gov.in/"}
+    ],
+    "status_check_guide": "Track your Update Request Number (URN) at https://myaadhaar.uidai.gov.in/ under 'Check Enrolment & Update Status'.",
+    "notes": [
+      "Always verify spelling on the operator's preview screen before confirming."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "aadhaar-dob-update",
+    "service_group": "aadhaar",
+    "sub_type": "dob",
+    "title": "Aadhaar Date of Birth (DoB) Update / Correction",
+    "department": "Unique Identification Authority of India (UIDAI)",
+    "jurisdiction": "All India",
+    "keywords": ["aadhaar", "date of birth", "dob", "birth", "age", "year", "correction"],
+    "direct_answer": "Date of Birth (DoB) updates require visiting an **Aadhaar Seva Kendra / Permanent Enrolment Centre** in person with an original Proof of Date of Birth document. Under UIDAI rules, DoB can typically be updated **only once in a lifetime**.",
+    "required_documents": [
+      "Valid Proof of Date of Birth (PoB) containing your name and exact Date of Birth: Birth Certificate, Indian Passport, SSLC/10th Board Marksheet or Certificate from a recognized Board/University, PAN Card, or Government Service Photo Identity Card with DoB."
+    ],
+    "steps": [
+      "Book an appointment at https://appointments.uidai.gov.in/ for an Aadhaar Seva Kendra / Enrolment Centre.",
+      "Visit the centre in person with your original Proof of Date of Birth document (self-attested copy may be scanned by the operator).",
+      "Complete biometric authentication, verify the exact DD/MM/YYYY date on screen, pay the update fee, and keep the acknowledgement URN slip."
+    ],
+    "eligibility_conditions": [
+      "Lifetime limit: Date of Birth update is allowed **only once** in a lifetime under standard UIDAI policy.",
+      "If you have already used your one-time DoB change, you must apply through the **UIDAI Regional Office (RO)** exception process with valid justification and official proof."
+    ],
+    "fees_and_timeline": "₹75 at an Aadhaar Seva Kendra / Enrolment Centre for demographic update (free if done simultaneously with a biometric update).",
+    "official_links": [
+      {"label": "UIDAI Official Portal", "url": "https://uidai.gov.in/"},
+      {"label": "Book Aadhaar Seva Kendra Appointment", "url": "https://appointments.uidai.gov.in/"},
+      {"label": "Check Update Status on myAadhaar", "url": "https://myaadhaar.uidai.gov.in/"}
+    ],
+    "status_check_guide": "Track your Update Request Number (URN) at https://myaadhaar.uidai.gov.in/ under 'Check Enrolment & Update Status'.",
+    "notes": [
+      "Double-check the Birth Certificate / 10th Marksheet name matches your Aadhaar name before visiting."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "aadhaar-gender-update",
+    "service_group": "aadhaar",
+    "sub_type": "gender",
+    "title": "Aadhaar Gender Update / Correction",
+    "department": "Unique Identification Authority of India (UIDAI)",
+    "jurisdiction": "All India",
+    "keywords": ["aadhaar", "gender", "male", "female", "transgender", "correction"],
+    "direct_answer": "Gender updates or corrections in Aadhaar require visiting an **Aadhaar Seva Kendra / Permanent Enrolment Centre** in person. Under UIDAI rules, Gender can normally be updated **only once in a lifetime**.",
+    "required_documents": [
+      "Carry your Aadhaar number / card; depending on the nature of the gender update (clerical correction vs transition), supporting Proof of Identity or medical/legal certificate as per current UIDAI list of supporting documents may be required."
+    ],
+    "steps": [
+      "Book an appointment at https://appointments.uidai.gov.in/ and visit your nearest Aadhaar Seva Kendra.",
+      "Submit the update request along with biometric verification and any applicable supporting certificate.",
+      "Collect the acknowledgement slip with URN and pay the prescribed centre fee."
+    ],
+    "eligibility_conditions": [
+      "Strict lifetime limit: Gender update is permitted **once** in a lifetime under standard UIDAI rules (exceptions require UIDAI Regional Office approval)."
+    ],
+    "fees_and_timeline": "₹75 at an Aadhaar Seva Kendra / Enrolment Centre (free if combined with a biometric update).",
+    "official_links": [
+      {"label": "UIDAI Official Portal", "url": "https://uidai.gov.in/"},
+      {"label": "Book Aadhaar Seva Kendra Appointment", "url": "https://appointments.uidai.gov.in/"}
+    ],
+    "status_check_guide": "Check status on https://myaadhaar.uidai.gov.in/ using the URN on your acknowledgement slip.",
+    "notes": [
+      "Verify the latest UIDAI List of Acceptable Supporting Documents on uidai.gov.in before your appointment."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "aadhaar-mobile-update",
+    "service_group": "aadhaar",
+    "sub_type": "mobile",
+    "title": "Aadhaar Mobile Number Link / Update",
+    "department": "Unique Identification Authority of India (UIDAI)",
+    "jurisdiction": "All India",
+    "keywords": ["aadhaar", "mobile", "phone", "number", "link", "otp", "sim"],
+    "direct_answer": "You **cannot** update or link your mobile number in Aadhaar online by yourself. You must visit an **Aadhaar Seva Kendra or Permanent Enrolment Centre** in person for biometric authentication. **No supporting document is required** for updating your mobile number.",
+    "required_documents": [
+      "No supporting paper document is required to link or change your mobile number.",
+      "Carry your Aadhaar number (or Aadhaar card) and the active mobile phone you want linked."
+    ],
+    "steps": [
+      "Book a slot online at https://appointments.uidai.gov.in/ (optional, reduces waiting time) or walk into an authorized Aadhaar Seva Kendra / Bank / Post Office Aadhaar centre.",
+      "Inform the operator that you want to update/link your mobile number.",
+      "Provide biometric verification (fingerprint or iris scan) at the counter.",
+      "Pay the ₹75 demographic update charge and collect the acknowledgement slip with your URN."
+    ],
+    "eligibility_conditions": [
+      "Physical presence of the Aadhaar holder is mandatory for live biometric authentication.",
+      "Your old mobile number is NOT required to update to a new mobile number."
+    ],
+    "fees_and_timeline": "₹75 at an Aadhaar Seva Kendra / Enrolment Centre (free if combined with a biometric update).",
+    "official_links": [
+      {"label": "Book Aadhaar Seva Kendra Appointment", "url": "https://appointments.uidai.gov.in/"},
+      {"label": "UIDAI Official Portal", "url": "https://uidai.gov.in/"},
+      {"label": "Track Update Status (myAadhaar)", "url": "https://myaadhaar.uidai.gov.in/"}
+    ],
+    "status_check_guide": "Check update status at https://myaadhaar.uidai.gov.in/ -> 'Check Enrolment & Update Status' using your URN.",
+    "notes": [
+      "Beware of scam websites or apps claiming to update Aadhaar mobile numbers online — UIDAI does not allow online self-service mobile number updates."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "aadhaar-email-update",
+    "service_group": "aadhaar",
+    "sub_type": "email",
+    "title": "Aadhaar Email Address Update",
+    "department": "Unique Identification Authority of India (UIDAI)",
+    "jurisdiction": "All India",
+    "keywords": ["aadhaar", "email", "mail", "gmail", "id"],
+    "direct_answer": "Updating or adding an email ID in Aadhaar requires an **in-person visit** to an Aadhaar Seva Kendra or Permanent Enrolment Centre with biometric verification. **No supporting document is required.**",
+    "required_documents": [
+      "No supporting document is required for an email address update. Carry your Aadhaar number and active email address."
+    ],
+    "steps": [
+      "Book an appointment at https://appointments.uidai.gov.in/ or visit a nearby Aadhaar Seva Kendra.",
+      "Complete biometric authentication and provide the email ID to link.",
+      "Pay the prescribed ₹75 charge and retain the acknowledgement receipt."
+    ],
+    "eligibility_conditions": [
+      "Physical biometric verification at an authorized centre is mandatory."
+    ],
+    "fees_and_timeline": "₹75 at an Aadhaar Seva Kendra / Enrolment Centre (free if performed along with a biometric update).",
+    "official_links": [
+      {"label": "Book Aadhaar Seva Kendra Appointment", "url": "https://appointments.uidai.gov.in/"},
+      {"label": "UIDAI Official Portal", "url": "https://uidai.gov.in/"}
+    ],
+    "status_check_guide": "Track status at https://myaadhaar.uidai.gov.in/ using the URN from your acknowledgement slip.",
+    "notes": [],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "aadhaar-photo-biometric-update",
+    "service_group": "aadhaar",
+    "sub_type": "biometrics",
+    "title": "Aadhaar Photograph & Biometric Update (Fingerprints / Iris / Photo)",
+    "department": "Unique Identification Authority of India (UIDAI)",
+    "jurisdiction": "All India",
+    "keywords": ["aadhaar", "photo", "photograph", "picture", "biometric", "fingerprint", "iris", "child", "mbu"],
+    "direct_answer": "Photograph, fingerprint, and iris updates **cannot be done online**. You must visit an **Aadhaar Seva Kendra / Permanent Enrolment Centre** in person for live capture. **No paper document is required** for a photograph or biometric update.",
+    "required_documents": [
+      "No supporting paper documents are required for Photograph or Biometric updates — carry your Aadhaar card/number."
+    ],
+    "steps": [
+      "Book an appointment at https://appointments.uidai.gov.in/ for your nearest Aadhaar Seva Kendra.",
+      "Visit in person for live facial photograph, 10-fingerprint, and iris capture.",
+      "Pay the prescribed biometric update fee (if applicable) and collect the URN acknowledgement receipt."
+    ],
+    "eligibility_conditions": [
+      "Mandatory Biometric Updates (MBU) for children: Free for ages 5–7 and 15–17 (first/second time), and UIDAI has extended a fee waiver for ages 7–15 until September 30, 2027 (when processed as a stand-alone MBU transaction)."
+    ],
+    "fees_and_timeline": "Standard Biometric / Photograph update: ₹125 at Aadhaar Seva Kendra. Mandatory Biometric Update (children 5–7, 15–17, and 7–15 waiver until Sept 30, 2027): Free.",
+    "official_links": [
+      {"label": "Book Aadhaar Seva Kendra Appointment", "url": "https://appointments.uidai.gov.in/"},
+      {"label": "UIDAI Official Charges & Guidelines", "url": "https://uidai.gov.in/"},
+      {"label": "Track Update Status (myAadhaar)", "url": "https://myaadhaar.uidai.gov.in/"}
+    ],
+    "status_check_guide": "Check update status at https://myaadhaar.uidai.gov.in/ -> 'Check Enrolment & Update Status' using your URN.",
+    "notes": [
+      "If you update demographic details (like mobile number or address) in the same biometric visit, UIDAI waives the separate demographic fee."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "karnataka-caste-certificate",
+    "service_group": "certificate",
+    "sub_type": "caste_certificate",
+    "title": "Karnataka Caste Certificate (Nadakacheri / Seva Sindhu)",
+    "department": "Revenue Department (Atalji Janasnehi Kendra), Government of Karnataka",
+    "jurisdiction": "Karnataka",
+    "keywords": ["caste", "certificate", "karnataka", "nadakacheri", "rd number", "sc", "st", "obc", "sakala"],
+    "direct_answer": "In Karnataka, you can apply for a Caste Certificate online through **Nadakacheri (`https://nadakacheri.karnataka.gov.in/`)**, **Seva Sindhu (`https://sevasindhu.karnataka.gov.in/`)**, or in person at a **Grama One / Karnataka One / Bangalore One / Nadakacheri** centre.",
+    "required_documents": [
+      "Aadhaar Card (linked with active mobile number for OTP login/verification).",
+      "Address / Identity Proof (Ration Card, Voter ID, or recent Electricity Bill).",
+      "Caste Proof: School Transfer Certificate (TC) / school records showing caste, OR parent's / blood relative's previously issued Caste Certificate RD Number, OR Vamshavali (family tree) if required for verification."
+    ],
+    "steps": [
+      "Visit https://nadakacheri.karnataka.gov.in/ and click 'Online Application -> Apply Online' (or apply via Grama One / Karnataka One).",
+      "Log in using your mobile number and OTP, then choose 'Caste Certificate'.",
+      "Fill in applicant, parent, and residential details, enter family RD number if available, and upload supporting documents.",
+      "Pay the prescribed ₹40 portal fee and save the acknowledgement **RD Number** (and Sakala number if issued) to track and download the digitally signed certificate."
+    ],
+    "eligibility_conditions": [
+      "Applicant must be a resident of Karnataka belonging to an eligible notified SC/ST/OBC/Backward Class category.",
+      "Village Accountant / Revenue Inspector field verification may occur if prior family RD records are not linked."
+    ],
+    "fees_and_timeline": "Standard application fee: ₹40 on Nadakacheri (nominal centre service charges may apply at Grama One / Karnataka One). Processing timeline under the Karnataka Sakala Services Act: up to **21 working days**.",
+    "official_links": [
+      {"label": "Nadakacheri Portal (Karnataka)", "url": "https://nadakacheri.karnataka.gov.in/"},
+      {"label": "Seva Sindhu Portal", "url": "https://sevasindhu.karnataka.gov.in/"},
+      {"label": "Sakala Status Tracking", "url": "https://sakala.kar.nic.in/"}
+    ],
+    "status_check_guide": "Check application status or download the signed certificate on https://nadakacheri.karnataka.gov.in/ using your RD / Application Number, or track Sakala GSC number at https://sakala.kar.nic.in/.",
+    "notes": [
+      "Requirements and portals differ in other states — specify your state if you are not applying in Karnataka."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "karnataka-income-certificate",
+    "service_group": "certificate",
+    "sub_type": "income_certificate",
+    "title": "Karnataka Income Certificate (Nadakacheri / Seva Sindhu)",
+    "department": "Revenue Department (Atalji Janasnehi Kendra), Government of Karnataka",
+    "jurisdiction": "Karnataka",
+    "keywords": ["income", "certificate", "karnataka", "nadakacheri", "rd number", "sakala"],
+    "direct_answer": "In Karnataka, Income Certificates are issued by the Revenue Department through **Nadakacheri (`https://nadakacheri.karnataka.gov.in/`)**, **Seva Sindhu (`https://sevasindhu.karnataka.gov.in/`)**, or **Grama One / Karnataka One / Bangalore One** centres.",
+    "required_documents": [
+      "Aadhaar Card (with active mobile number for OTP).",
+      "Address / Family Proof (Ration Card, Voter ID, or Electricity Bill).",
+      "Income Proof / Self-Declaration (Salary slip, employer certificate, land/RTC record, or self-declaration of annual household income)."
+    ],
+    "steps": [
+      "Go to https://nadakacheri.karnataka.gov.in/ -> 'Online Application -> Apply Online' and verify your mobile number via OTP.",
+      "Select 'Income Certificate', enter household income and address details, and upload required documents.",
+      "Pay the prescribed fee and note your **RD Number** / Sakala acknowledgment to track status and download the signed certificate."
+    ],
+    "eligibility_conditions": [
+      "Applicant must reside in the relevant Karnataka taluk/jurisdiction."
+    ],
+    "fees_and_timeline": "Standard Nadakacheri fee: typically ₹40 (nominal centre charge at Grama One / Karnataka One). Standard Sakala timeline: verify on acknowledgement / https://sakala.kar.nic.in/ (generally 7–21 working days depending on verification).",
+    "official_links": [
+      {"label": "Nadakacheri Portal (Karnataka)", "url": "https://nadakacheri.karnataka.gov.in/"},
+      {"label": "Seva Sindhu Portal", "url": "https://sevasindhu.karnataka.gov.in/"},
+      {"label": "Sakala Status Tracking", "url": "https://sakala.kar.nic.in/"}
+    ],
+    "status_check_guide": "Track using your RD Number at https://nadakacheri.karnataka.gov.in/ or Sakala GSC number at https://sakala.kar.nic.in/.",
+    "notes": [],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "ration-card-service",
+    "service_group": "ration_card",
+    "sub_type": "ration_card",
+    "title": "Ration Card Application & Documents (NFSA / State Food & Civil Supplies)",
+    "department": "Department of Food & Public Distribution / State Food & Civil Supplies Departments (Karnataka: Ahara)",
+    "jurisdiction": "All India (State-administered)",
+    "keywords": ["ration", "ration card", "bpl", "apl", "antyodaya", "nfsa", "ahara", "food", "pds"],
+    "direct_answer": "Ration cards are issued by each **State / UT Food & Civil Supplies Department** (coordinated nationally via **NFSA `https://nfsa.gov.in/`**; in Karnataka via **Ahara `https://ahara.karnataka.gov.in/`** / Seva Sindhu).",
+    "required_documents": [
+      "Aadhaar Cards of all family members to be included on the ration card.",
+      "Identity & Address Proof of the head of family (Voter ID, Driving Licence, PAN Card, or recent utility bill).",
+      "Family Income Certificate (issued by Tehsildar / Nadakacheri) to determine BPL/PHH vs APL/NPHH category.",
+      "Passport-size photograph of the head of the family and Aadhaar-linked mobile number for OTP.",
+      "Category-specific proof if applying under special drives (e.g., e-Shram card, PVTG, or medical emergency certificate where applicable)."
+    ],
+    "steps": [
+      "Check your state's Food & Civil Supplies portal via https://nfsa.gov.in/ (for Karnataka, visit https://ahara.karnataka.gov.in/ or https://sevasindhu.karnataka.gov.in/).",
+      "Open E-Services -> 'New Ration Card' (when state application windows are open), complete Aadhaar OTP e-KYC for family members, and upload scanned proofs.",
+      "Alternatively, visit an authorized Grama One, Karnataka One, Bangalore One, or state CSC centre and retain the acknowledgement number for status tracking."
+    ],
+    "eligibility_conditions": [
+      "BPL / Priority Household (PHH) vs APL (NPHH) eligibility depends on state-specific income and exclusion criteria.",
+      "State governments periodically open or pause fresh BPL/APL intake windows during database clean-up or e-KYC drives — verify active intake on your state portal."
+    ],
+    "fees_and_timeline": "Direct online submission on official state portals typically has no/minimal portal fee; nominal authorized service centre charges apply at Grama One / CSCs. Avoid unauthorized middlemen.",
+    "official_links": [
+      {"label": "National Food Security Portal (NFSA)", "url": "https://nfsa.gov.in/"},
+      {"label": "Karnataka Ahara Portal", "url": "https://ahara.karnataka.gov.in/"},
+      {"label": "Karnataka Seva Sindhu", "url": "https://sevasindhu.karnataka.gov.in/"}
+    ],
+    "status_check_guide": "Check your Ration Card application status on https://ahara.karnataka.gov.in/ (Karnataka) or your respective state portal listed at https://nfsa.gov.in/ using your acknowledgement number.",
+    "notes": [
+      "Exact rules and open windows vary by State/UT. Specify your state if outside Karnataka."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "pan-card-service",
+    "service_group": "pan",
+    "sub_type": "pan",
+    "title": "PAN Card & Instant e-PAN Service",
+    "department": "Income Tax Department, Government of India",
+    "jurisdiction": "All India",
+    "keywords": ["pan", "pancard", "permanent account number", "e-pan", "incometax", "nsdl", "protean", "utiitsl"],
+    "direct_answer": "You can get a **free digital Instant e-PAN** via Aadhaar OTP on `https://www.incometax.gov.in/`, or apply for a **physical PAN card** via official authorized portals **Protean (`https://onlineservices.proteantech.in/paam/endUserRegisterContact.html`)** or **UTIITSL (`https://www.pan.utiitsl.com/PAN/`)**.",
+    "required_documents": [
+      "For Instant e-PAN: Valid Aadhaar number linked with an active mobile number (no document upload needed).",
+      "For Physical PAN (Form 49A): Proof of Identity (Aadhaar / Voter ID / Passport / Driving Licence), Proof of Address (Aadhaar / Utility Bill / Bank Statement / Voter ID), Proof of Date of Birth (Aadhaar / Birth Certificate / 10th Marksheet / Passport), and passport-size photographs."
+    ],
+    "steps": [
+      "For free digital Instant e-PAN: Visit https://www.incometax.gov.in/ -> 'Instant e-PAN' -> 'Get New e-PAN', enter Aadhaar number, verify OTP, and download e-PAN PDF.",
+      "For physical PAN card: Apply on Protean (onlineservices.proteantech.in) or UTIITSL (pan.utiitsl.com), fill Form 49A, upload PoI/PoA/PoB scans (or verify via Aadhaar e-KYC), pay ₹107, and save your 15-digit Acknowledgement Number."
+    ],
+    "eligibility_conditions": [
+      "Instant e-PAN requires that you do not already hold a PAN and that your mobile number is linked to Aadhaar with complete DOB."
+    ],
+    "fees_and_timeline": "Instant e-PAN on incometax.gov.in: **Free**. Physical PAN Card (Indian address): **₹107** (inclusive of GST). Foreign communication address: **₹1,017** (inclusive of GST).",
+    "official_links": [
+      {"label": "Income Tax e-Filing (Free Instant e-PAN)", "url": "https://www.incometax.gov.in/"},
+      {"label": "Protean (NSDL) PAN Portal", "url": "https://onlineservices.proteantech.in/paam/endUserRegisterContact.html"},
+      {"label": "UTIITSL PAN Portal", "url": "https://www.pan.utiitsl.com/PAN/"}
+    ],
+    "status_check_guide": "Track your 15-digit Acknowledgement Number on Protean or UTIITSL PAN status tracking pages, or check Instant e-PAN status on https://www.incometax.gov.in/.",
+    "notes": [],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "voter-id-service",
+    "service_group": "voter_id",
+    "sub_type": "voter_id",
+    "title": "Voter ID (EPIC) Registration, Correction & e-EPIC Download",
+    "department": "Election Commission of India (ECI)",
+    "jurisdiction": "All India",
+    "keywords": ["voter", "voter id", "epic", "eci", "form 6", "election", "voting"],
+    "direct_answer": "Register for a new Voter ID (Form 6), update details (Form 8), or download your digital e-EPIC **free of cost** on the official Election Commission of India Voters' Service Portal (`https://voters.eci.gov.in/`).",
+    "required_documents": [
+      "Recent passport-size colour photograph.",
+      "Age Proof (for ages 18–21): Birth Certificate, 10th Marksheet, Aadhaar Card, PAN Card, or Driving Licence.",
+      "Address Proof: Aadhaar Card, recent Water/Electricity/Gas bill, Bank Passbook, Passport, or Rent/Lease Agreement."
+    ],
+    "steps": [
+      "Visit https://voters.eci.gov.in/ and create/log in to your citizen account.",
+      "Select 'Fill Form 6' for new voter registration (or 'Form 8' for address/detail corrections).",
+      "Fill personal and constituency details, upload photo and proof documents, submit, and save your Reference ID."
+    ],
+    "eligibility_conditions": [
+      "Must be an Indian citizen aged **18 years or above** and ordinarily resident in the constituency."
+    ],
+    "fees_and_timeline": "**Free of cost** (Election Commission of India charges ₹0 for new Voter ID registration, correction, and digital e-EPIC download).",
+    "official_links": [
+      {"label": "Voters' Service Portal (ECI)", "url": "https://voters.eci.gov.in/"},
+      {"label": "Election Commission of India", "url": "https://eci.gov.in/"}
+    ],
+    "status_check_guide": "Log in to https://voters.eci.gov.in/ -> 'Track Application Status' and enter your Reference ID and State.",
+    "notes": [],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "driving-licence-service",
+    "service_group": "driving_licence",
+    "sub_type": "driving_licence",
+    "title": "Driving Licence (Learner's Licence & Permanent DL - Parivahan Sarathi)",
+    "department": "Ministry of Road Transport & Highways / State Transport RTOs",
+    "jurisdiction": "All India",
+    "keywords": ["driving", "licence", "license", "dl", "ll", "learner", "parivahan", "sarathi", "rto"],
+    "direct_answer": "Apply for a Learner's Licence (LL), Driving Licence (DL), or renewal through the official **Parivahan Sarathi portal (`https://parivahan.gov.in/`)**.",
+    "required_documents": [
+      "For Learner's Licence: Age Proof (Birth Certificate / 10th Certificate / Passport), Address Proof (Aadhaar / Passport / Utility Bill), Passport-size photos, and Medical Certificate (Form 1 & Form 1A if aged 40+).",
+      "For Permanent Driving Licence: Valid Learner's Licence (held for at least 30 days) and valid RC, Insurance & PUC of the test vehicle."
+    ],
+    "steps": [
+      "Visit https://parivahan.gov.in/ -> 'Online Services' -> 'Driving License Related Services (Sarathi)' and select your State.",
+      "Apply for a Learner's Licence first (complete Aadhaar e-KYC / upload proofs, pay fee, and take online/RTO LL test).",
+      "After holding the LL for at least 30 days (within 180 days validity), apply for Permanent Driving Licence, book your RTO driving test slot, and complete the practical test."
+    ],
+    "eligibility_conditions": [
+      "Minimum age: 18 years for standard LMV/geared motorcycles (16 years for gearless <= 50cc motorcycles with parent consent)."
+    ],
+    "fees_and_timeline": "Central standard fees (subject to minor state variations): LL Application ₹150 + LL Test ₹50 + Driving Test ₹300 + Permanent DL & Smart Card Issuance ₹400 (typically around ₹700 total for a single vehicle class).",
+    "official_links": [
+      {"label": "Parivahan Sewa Portal", "url": "https://parivahan.gov.in/"}
+    ],
+    "status_check_guide": "Visit https://parivahan.gov.in/ -> Sarathi -> 'Application Status' with your Application Number and Date of Birth.",
+    "notes": [
+      "Exact fee components and contactless Aadhaar LL test availability may vary slightly by State RTO."
+    ],
+    "last_verified_at": "2026-12-04"
+  },
+  {
+    "id": "application-status-directory",
+    "service_group": "status",
+    "sub_type": "status_check",
+    "title": "How to Check Official Government Application Status",
+    "department": "Official Government Service Portals (Central & State)",
+    "jurisdiction": "All India",
+    "keywords": ["status", "track", "application status", "check status", "pending", "approved"],
+    "direct_answer": "SEVA SETU AI does **not** directly connect to live government databases for personal status lookups. To check your genuine official application status, use the **official portal where you submitted the application** with your Acknowledgement / Application / Reference / SRN / RD Number.",
+    "required_documents": [
+      "Keep your Application Number / Reference ID / SRN / URN / RD Number and registered mobile number ready (never share OTPs with third parties)."
+    ],
+    "steps": [
+      "Identify the official portal where you applied (listed below under Official Links).",
+      "Open the 'Track Status' / 'Application Status' / 'Beneficiary Status' section on that official portal.",
+      "Enter your Acknowledgement / Application Number (or complete OTP login if required) to view official department progress.",
+      "You can also manually log your citizen-confirmed milestones inside SEVA SETU AI's Application Tracker."
+    ],
+    "eligibility_conditions": [],
+    "fees_and_timeline": "Checking application status on official government portals is always free.",
+    "official_links": [
+      {"label": "Aadhaar Update Status (myAadhaar)", "url": "https://myaadhaar.uidai.gov.in/"},
+      {"label": "Karnataka Caste/Income Status (Nadakacheri)", "url": "https://nadakacheri.karnataka.gov.in/"},
+      {"label": "Karnataka Sakala Service Guarantee Status", "url": "https://sakala.kar.nic.in/"},
+      {"label": "National Scholarship Portal (NSP)", "url": "https://scholarships.gov.in/"},
+      {"label": "PM-KISAN Beneficiary Status", "url": "https://pmkisan.gov.in/"},
+      {"label": "Voter ID Status (ECI)", "url": "https://voters.eci.gov.in/"},
+      {"label": "Driving Licence Status (Parivahan)", "url": "https://parivahan.gov.in/"},
+      {"label": "Passport Seva Status", "url": "https://passportindia.gov.in/"}
+    ],
+    "status_check_guide": "Specify which application (e.g., Aadhaar, Scholarship, Ration Card, Karnataka Caste Certificate, PM-KISAN, PAN, Voter ID) so I can guide you straight to the exact tracking page.",
+    "notes": [
+      "Never trust third-party status websites asking for money or Aadhaar OTPs."
+    ],
+    "last_verified_at": "2026-12-04"
+  }
+]

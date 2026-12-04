@@ -65,6 +65,10 @@ class Settings(BaseSettings):
         return normalize_database_url(value)
 
     # LLM providers
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "qwen/qwen3.8-27b"
+    GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
+
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-2.5-flash"
     GEMINI_EMBEDDING_MODEL: str = "text-embedding-004"
@@ -97,6 +101,26 @@ class Settings(BaseSettings):
     DIGILOCKER_CLIENT_ID: str = ""
     DIGILOCKER_CLIENT_SECRET: str = ""
 
+    # Smart Notification, Email Delivery & Monitoring Scheduler
+    EMAIL_PROVIDER: str = ""  # resend | brevo | smtp
+    EMAIL_API_KEY: str = ""
+    EMAIL_FROM_ADDRESS: str = ""
+    EMAIL_FROM_NAME: str = "SevaSetu AI"
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USERNAME: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_USE_TLS: bool = True
+    FRONTEND_URL: str = "http://127.0.0.1:5173"
+    BACKEND_URL: str = "http://127.0.0.1:8000"
+    ADMIN_EMAILS: str = ""
+    ENABLE_BACKGROUND_SCHEDULER: bool = True
+    DEADLINE_CHECK_INTERVAL_MINUTES: int = 60
+    SCHEME_MONITOR_INTERVAL_MINUTES: int = 360
+    EMAIL_MAX_RETRIES: int = 3
+    NOTIFICATION_RATE_LIMIT_PER_HOUR: int = 20
+    INCOMPLETE_REMINDER_AFTER_HOURS: int = 24
+
     @property
     def cors_origin_list(self) -> List[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
@@ -118,12 +142,38 @@ class Settings(BaseSettings):
         return ROOT_DIR / "data" / "integrations" / "api_registry.json"
 
     @property
+    def citizen_services_data_path(self) -> Path:
+        return ROOT_DIR / "data" / "integrations" / "citizen_services.json"
+
+    @property
     def demo_scenarios_path(self) -> Path:
         return ROOT_DIR / "data" / "demo_scenarios.json"
 
     @property
     def bhashini_configured(self) -> bool:
         return bool(self.BHASHINI_API_KEY and self.BHASHINI_USER_ID)
+
+    @property
+    def admin_email_set(self) -> set[str]:
+        return {email.strip().lower() for email in self.ADMIN_EMAILS.split(",") if email.strip()}
+
+    @property
+    def email_from_resolved(self) -> str:
+        return (self.EMAIL_FROM_ADDRESS or self.SMTP_USERNAME or "").strip()
+
+    @property
+    def email_delivery_configured(self) -> bool:
+        provider = self.EMAIL_PROVIDER.strip().lower()
+        from_addr = self.email_from_resolved
+        if not from_addr:
+            return False
+        if provider in {"resend", "brevo"}:
+            return bool(self.EMAIL_API_KEY.strip())
+        if provider == "smtp":
+            return bool(self.SMTP_HOST.strip())
+        if provider == "gmail":
+            return bool((self.SMTP_PASSWORD or self.EMAIL_API_KEY).strip())
+        return False
 
 
 @lru_cache

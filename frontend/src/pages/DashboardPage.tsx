@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   BookmarkCheck,
@@ -15,9 +15,11 @@ import {
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../api/client";
 import { AppShell } from "../components/layout/AppShell";
+import { NotificationCenter } from "../components/notifications/NotificationCenter";
 import { Alert, Badge, Button, Card, CardContent, CardHeader } from "../components/ui/primitives";
 import { useAuth } from "../context/AuthContext";
-import { t } from "../i18n/translations";
+import { localizeSchemeDisplay } from "../i18n/schemeTranslations";
+import { t, tr } from "../i18n/translations";
 
 interface DashboardData {
   user: { id: string; name: string; email: string; preferred_language: string };
@@ -34,6 +36,7 @@ interface DashboardData {
 export const DashboardPage: React.FC = () => {
   const { user, language } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -47,9 +50,24 @@ export const DashboardPage: React.FC = () => {
     api
       .get<DashboardData>("/api/dashboard")
       .then((res) => setData(res.data))
-      .catch(() => setError("Unable to load dashboard summary."))
+      .catch(() =>
+        setError(
+          tr(
+            language,
+            "Unable to load dashboard summary.",
+            "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಸಾರಾಂಶವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+            "डैशबोर्ड सारांश लोड करने में असमर्थ।"
+          )
+        )
+      )
       .finally(() => setLoading(false));
-  }, [user]);
+  }, [user, language]);
+
+  useEffect(() => {
+    if (!loading && location.hash === "#notifications") {
+      document.getElementById("notifications")?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [loading, location.hash]);
 
   if (!user) {
     return (
@@ -57,16 +75,28 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <CardContent className="space-y-4 py-12 text-center">
             <Bot className="mx-auto h-10 w-10 text-teal-600" />
-            <h2 className="text-xl font-bold text-[#0F2744]">Sign In for Personalized Citizen Dashboard</h2>
+            <h2 className="text-xl font-bold text-[#0F2744]">
+              {tr(
+                language,
+                "Sign In for Personalized Citizen Dashboard",
+                "ವೈಯಕ್ತಿಕ ನಾಗರಿಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಾಗಿ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+                "व्यक्तिगत नागरिक डैशबोर्ड के लिए लॉग इन करें"
+              )}
+            </h2>
             <p className="mx-auto max-w-lg text-sm text-slate-600">
-              Create a citizen account with explicit consent to save recommendations, track application progress, store document checklists, and sync profile details. You can also explore schemes or run the AI Citizen Assistant directly.
+              {tr(
+                language,
+                "Create a citizen account with explicit consent to save recommendations, track progress, and analyze documents. Or use the AI Citizen Assistant directly.",
+                "ಶಿಫಾರಸುಗಳನ್ನು ಉಳಿಸಲು, ಅರ್ಜಿ ಪ್ರಗತಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಮತ್ತು ದಾಖಲೆಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಲು ಖಾತೆ ತೆರೆಯಿರಿ — ಅಥವಾ ನೇರವಾಗಿ AI ಸಹಾಯಕವನ್ನು ಬಳಸಿ.",
+                "अनुशंसाएँ सहेजने, आवेदन ट्रैक करने और दस्तावेज़ विश्लेषण के लिए खाता बनाएँ — या सीधे AI सहायक का उपयोग करें।"
+              )}
             </p>
             <div className="flex justify-center gap-3">
               <Link to="/auth">
-                <Button>Sign In / Register</Button>
+                <Button>{tr(language, "Sign In / Register", "ಸೈನ್ ಇನ್ / ನೋಂದಣಿ", "लॉग इन / पंजीकरण")}</Button>
               </Link>
               <Link to="/assistant">
-                <Button variant="outline">Try AI Assistant</Button>
+                <Button variant="outline">{t(language, "navAssistant")}</Button>
               </Link>
             </div>
           </CardContent>
@@ -88,10 +118,10 @@ export const DashboardPage: React.FC = () => {
   });
 
   const chartData = [
-    { name: "Passed", count: eligibilityCounts.PASS },
-    { name: "Verify Info", count: eligibilityCounts.UNKNOWN },
-    { name: "Tracked", count: data?.progress_items.length || 0 },
-    { name: "Docs Uploaded", count: data?.uploaded_documents_count || 0 },
+    { name: tr(language, "Passed", "ಅರ್ಹ", "पात्र"), count: eligibilityCounts.PASS },
+    { name: tr(language, "Verify Info", "ಪರಿಶೀಲಿಸಿ", "जांचें"), count: eligibilityCounts.UNKNOWN },
+    { name: tr(language, "Tracked", "ಟ್ರ್ಯಾಕ್", "ट्रैक"), count: data?.progress_items.length || 0 },
+    { name: tr(language, "Docs", "ದಾಖಲೆಗಳು", "दस्तावेज़"), count: data?.uploaded_documents_count || 0 },
   ];
 
   const handleQuickAsk = (e: React.FormEvent) => {
@@ -106,18 +136,25 @@ export const DashboardPage: React.FC = () => {
       <div className="gov-hero-gradient rounded-2xl p-6 text-white shadow-md sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2">
-            <Badge variant="teal">Citizen Service Workspace</Badge>
+            <Badge variant="teal">
+              {tr(language, "Citizen Service Workspace", "ನಾಗರಿಕ ಸೇವಾ ಕಾರ್ಯಕ್ಷೇತ್ರ", "नागरिक सेवा कार्यक्षेत्र")}
+            </Badge>
             <h1 className="text-2xl font-bold sm:text-3xl">
-              Welcome back, {data?.user.name || user.name}
+              {tr(language, "Welcome back", "ಸ್ವಾಗತ", "वापसी पर स्वागत है")}, {data?.user.name || user.name}
             </h1>
             <p className="text-sm text-slate-200">
-              Your personalized hub for verified Indian government schemes, eligibility tracking, and document readiness.
+              {tr(
+                language,
+                "Your personalized hub for verified Indian government schemes, eligibility tracking, and document readiness.",
+                "ಪರಿಶೀಲಿಸಿದ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು, ಅರ್ಹತಾ ಟ್ರ್ಯಾಕಿಂಗ್ ಮತ್ತು ದಾಖಲೆ ಸಿದ್ಧತೆಗಾಗಿ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವೇದಿಕೆ.",
+                "सत्यापित सरकारी योजनाओं, पात्रता ट्रैकिंग और दस्तावेज़ तैयारी के लिए आपका व्यक्तिगत केंद्र।"
+              )}
             </p>
           </div>
           <Link to="/assistant">
             <Button variant="secondary" size="lg">
               <Bot className="h-4 w-4" />
-              Open AI Citizen Assistant
+              {tr(language, "Open AI Citizen Assistant", "AI ನಾಗರಿಕ ಸಹಾಯಕ ತೆರೆಯಿರಿ", "AI नागरिक सहायक खोलें")}
               <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>
@@ -133,7 +170,7 @@ export const DashboardPage: React.FC = () => {
           />
           <Button type="submit" variant="secondary">
             <Sparkles className="h-4 w-4" />
-            Ask AI
+            {t(language, "send")}
           </Button>
         </form>
       </div>
@@ -150,49 +187,60 @@ export const DashboardPage: React.FC = () => {
         </div>
       ) : (
         <>
-          {/* Top Metrics + Profile Summary */}
           <div className="grid gap-5 lg:grid-cols-3">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <div className="flex items-center gap-2 font-bold text-[#0F2744]">
                   <UserCheck className="h-4 w-4 text-teal-600" />
-                  Citizen Profile Summary
+                  {tr(language, "Citizen Profile Summary", "ನಾಗರಿಕ ಪ್ರೊಫೈಲ್ ಸಾರಾಂಶ", "नागरिक प्रोफ़ाइल सारांश")}
                 </div>
-                <Badge variant={profilePct >= 80 ? "success" : "warning"}>{profilePct}% Complete</Badge>
+                <Badge variant={profilePct >= 80 ? "success" : "warning"}>
+                  {profilePct}% {tr(language, "Complete", "ಪೂರ್ಣ", "पूर्ण")}
+                </Badge>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="rounded-lg bg-slate-50 p-2.5">
-                    <span className="text-slate-500">State</span>
-                    <div className="font-semibold text-slate-900">{data?.profile.state || "Not set"}</div>
+                    <span className="text-slate-500">{tr(language, "State", "ರಾಜ್ಯ", "राज्य")}</span>
+                    <div className="font-semibold text-slate-900">
+                      {data?.profile.state || tr(language, "Not set", "ಸೇರಿಸಿಲ್ಲ", "सेट नहीं")}
+                    </div>
                   </div>
                   <div className="rounded-lg bg-slate-50 p-2.5">
-                    <span className="text-slate-500">Age</span>
-                    <div className="font-semibold text-slate-900">{data?.profile.age ?? "Not set"}</div>
+                    <span className="text-slate-500">{tr(language, "Age", "ವಯಸ್ಸು", "आयु")}</span>
+                    <div className="font-semibold text-slate-900">
+                      {data?.profile.age ?? tr(language, "Not set", "ಸೇರಿಸಿಲ್ಲ", "सेट नहीं")}
+                    </div>
                   </div>
                   <div className="rounded-lg bg-slate-50 p-2.5">
-                    <span className="text-slate-500">Occupation</span>
-                    <div className="font-semibold text-slate-900 capitalize">{data?.profile.occupation || "Not set"}</div>
+                    <span className="text-slate-500">{tr(language, "Occupation", "ವೃತ್ತಿ", "व्यवसाय")}</span>
+                    <div className="font-semibold text-slate-900 capitalize">
+                      {data?.profile.occupation || tr(language, "Not set", "ಸೇರಿಸಿಲ್ಲ", "सेट नहीं")}
+                    </div>
                   </div>
                   <div className="rounded-lg bg-slate-50 p-2.5">
-                    <span className="text-slate-500">Annual Income</span>
+                    <span className="text-slate-500">{tr(language, "Annual Income", "ವಾರ್ಷಿಕ ಆದಾಯ", "वार्षिक आय")}</span>
                     <div className="font-semibold text-slate-900">
                       {data?.profile.annual_income != null
                         ? `₹${Number(data.profile.annual_income).toLocaleString("en-IN")}`
-                        : "Not set"}
+                        : tr(language, "Not set", "ಸೇರಿಸಿಲ್ಲ", "सेट नहीं")}
                     </div>
                   </div>
                 </div>
                 <Link to="/profile" className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline">
-                  Update citizen profile <ArrowRight className="h-3 w-3" />
+                  {tr(language, "Update citizen profile", "ಪ್ರೊಫೈಲ್ ನವೀಕರಿಸಿ", "प्रोफ़ाइल अपडेट करें")} <ArrowRight className="h-3 w-3" />
                 </Link>
               </CardContent>
             </Card>
 
             <Card className="lg:col-span-2">
               <CardHeader className="flex flex-row items-center justify-between">
-                <span className="font-bold text-[#0F2744]">Eligibility & Progress Overview</span>
-                <span className="text-xs text-slate-500">Live backend telemetry</span>
+                <span className="font-bold text-[#0F2744]">
+                  {tr(language, "Eligibility & Progress Overview", "ಅರ್ಹತೆ ಮತ್ತು ಪ್ರಗತಿ ಅವಲೋಕನ", "पात्रता एवं प्रगति अवलोकन")}
+                </span>
+                <span className="text-xs text-slate-500">
+                  {tr(language, "Live telemetry", "ಲೈವ್ ಮಾಹಿತಿ", "लाइव डेटा")}
+                </span>
               </CardHeader>
               <CardContent className="h-48">
                 <ResponsiveContainer width="100%" height="100%">
@@ -207,7 +255,6 @@ export const DashboardPage: React.FC = () => {
             </Card>
           </div>
 
-          {/* Recommended Schemes & Saved Schemes */}
           <div className="grid gap-5 lg:grid-cols-2">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
@@ -216,39 +263,52 @@ export const DashboardPage: React.FC = () => {
                   {t(language, "recommendedSchemes")}
                 </div>
                 <Link to="/assistant" className="text-xs font-semibold text-blue-700 hover:underline">
-                  Discover more
+                  {tr(language, "Discover more", "ಇನ್ನಷ್ಟು ಹುಡುಕಿ", "और खोजें")}
                 </Link>
               </CardHeader>
               <CardContent className="space-y-3">
                 {!data?.recommended_schemes.length ? (
                   <p className="text-sm text-slate-500">
-                    No recommendations yet. Ask the AI Citizen Assistant to evaluate your situation!
+                    {tr(
+                      language,
+                      "No recommendations yet. Ask the AI Citizen Assistant to evaluate your situation!",
+                      "ಇನ್ನೂ ಶಿಫಾರಸುಗಳಿಲ್ಲ. AI ಸಹಾಯಕನಿಗೆ ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ಕೇಳಿ!",
+                      "अभी कोई अनुशंसा नहीं। AI नागरिक सहायक से पूछें!"
+                    )}
                   </p>
                 ) : (
-                  data.recommended_schemes.slice(0, 4).map((rec) => (
-                    <div key={rec.id} className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <Link to={`/schemes/${rec.scheme_id}`} className="font-semibold text-sm text-[#0F2744] hover:underline">
-                          {rec.scheme_name}
-                        </Link>
-                        <Badge variant={rec.eligibility_status === "PASS" ? "success" : "warning"}>
-                          {rec.eligibility_status}
-                        </Badge>
+                  data.recommended_schemes.slice(0, 4).map((rec) => {
+                    const loc = localizeSchemeDisplay(
+                      rec.scheme_id,
+                      language,
+                      rec.scheme_name,
+                      rec.benefits
+                    );
+                    return (
+                      <div key={rec.id} className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <Link to={`/schemes/${rec.scheme_id}`} className="font-semibold text-sm text-[#0F2744] hover:underline">
+                            {loc.name}
+                          </Link>
+                          <Badge variant={rec.eligibility_status === "PASS" ? "success" : "warning"}>
+                            {rec.eligibility_status}
+                          </Badge>
+                        </div>
+                        <p className="mt-1 text-xs text-slate-600 line-clamp-2">{loc.benefits}</p>
+                        <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
+                          <span>{tr(language, "Verified", "ಪರಿಶೀಲಿತ", "सत्यापित")}: {rec.last_verified_at}</span>
+                          <a
+                            href={rec.application_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:underline"
+                          >
+                            {tr(language, "Official Portal", "ಅಧಿಕೃತ ಪೋರ್ಟಲ್", "आधिकारिक पोर्टल")} <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </div>
                       </div>
-                      <p className="mt-1 text-xs text-slate-600 line-clamp-2">{rec.benefits}</p>
-                      <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
-                        <span>Verified: {rec.last_verified_at}</span>
-                        <a
-                          href={rec.application_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:underline"
-                        >
-                          Official Portal <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </div>
-                    </div>
-                  ))
+                    );
+                  })
                 )}
               </CardContent>
             </Card>
@@ -260,13 +320,18 @@ export const DashboardPage: React.FC = () => {
                   {t(language, "savedSchemes")} & {t(language, "applicationProgress")}
                 </div>
                 <Link to="/tracker" className="text-xs font-semibold text-blue-700 hover:underline">
-                  Open Tracker
+                  {tr(language, "Open Tracker", "ಟ್ರ್ಯಾಕರ್ ತೆರೆಯಿರಿ", "ट्रैकर खोलें")}
                 </Link>
               </CardHeader>
               <CardContent className="space-y-3">
                 {!data?.progress_items.length ? (
                   <p className="text-sm text-slate-500">
-                    Start tracking an application from any scheme page or the Application Tracker.
+                    {tr(
+                      language,
+                      "Start tracking an application from any scheme page or the Application Tracker.",
+                      "ಯಾವುದೇ ಯೋಜನೆ ಪುಟ ಅಥವಾ ಟ್ರ್ಯಾಕರ್‌ನಿಂದ ಅರ್ಜಿ ಟ್ರ್ಯಾಕಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ.",
+                      "किसी भी योजना पृष्ठ या ट्रैकर से आवेदन ट्रैक करना शुरू करें।"
+                    )}
                   </p>
                 ) : (
                   data.progress_items.slice(0, 4).map((p) => (
@@ -283,7 +348,6 @@ export const DashboardPage: React.FC = () => {
             </Card>
           </div>
 
-          {/* Document Checklist, Deadlines, Recent Activity */}
           <div className="grid gap-5 lg:grid-cols-3">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
@@ -292,17 +356,24 @@ export const DashboardPage: React.FC = () => {
                   {t(language, "documentChecklist")}
                 </div>
                 <Link to="/documents" className="text-xs font-semibold text-blue-700 hover:underline">
-                  Verify via OCR
+                  {tr(language, "Verify via OCR", "OCR ಪರಿಶೀಲನೆ", "OCR जांच")}
                 </Link>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 {!data?.document_checklist.length ? (
-                  <p className="text-slate-500">Checklist builds automatically when schemes are recommended.</p>
+                  <p className="text-slate-500">
+                    {tr(
+                      language,
+                      "Checklist builds automatically when schemes are recommended.",
+                      "ಯೋಜನೆಗಳನ್ನು ಶಿಫಾರಸು ಮಾಡಿದಾಗ ದಾಖಲೆ ಪಟ್ಟಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚನೆಯಾಗುತ್ತದೆ.",
+                      "योजनाओं की अनुशंसा होने पर चेकलिस्ट स्वतः बन जाती है।"
+                    )}
+                  </p>
                 ) : (
                   data.document_checklist.slice(0, 5).map((doc, idx) => (
                     <div key={idx} className="rounded-lg bg-slate-50 p-2.5">
                       <div className="font-semibold text-slate-800">{doc.document_name}</div>
-                      <div className="text-slate-500">For: {doc.scheme_name}</div>
+                      <div className="text-slate-500">{doc.scheme_name}</div>
                     </div>
                   ))
                 )}
@@ -310,13 +381,17 @@ export const DashboardPage: React.FC = () => {
             </Card>
 
             <Card>
-              <CardHeader className="flex flex-row items-center gap-2 font-bold text-[#0F2744]">
-                <CalendarClock className="h-4 w-4 text-amber-600" />
-                {t(language, "upcomingDeadlines")}
+              <CardHeader className="flex flex-row items-center justify-between">
+                <div className="flex items-center gap-2 font-bold text-[#0F2744]">
+                  <CalendarClock className="h-4 w-4 text-amber-600" />
+                  {t(language, "upcomingDeadlines")}
+                </div>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 {!data?.upcoming_deadlines.length ? (
-                  <p className="text-slate-500">No scheme deadlines tracked yet.</p>
+                  <p className="text-slate-500">
+                    {tr(language, "No scheme deadlines tracked yet.", "ಇನ್ನೂ ಯಾವುದೇ ಗಡುವುಗಳಿಲ್ಲ.", "अभी कोई अंतिम तिथि ट्रैक नहीं है।")}
+                  </p>
                 ) : (
                   data.upcoming_deadlines.slice(0, 5).map((d, idx) => (
                     <div key={idx} className="rounded-lg bg-slate-50 p-2.5">
@@ -329,13 +404,22 @@ export const DashboardPage: React.FC = () => {
             </Card>
 
             <Card>
-              <CardHeader className="flex flex-row items-center gap-2 font-bold text-[#0F2744]">
-                <ClipboardList className="h-4 w-4 text-blue-600" />
-                {t(language, "recentActivity")}
+              <CardHeader className="flex flex-row items-center justify-between">
+                <div className="flex items-center gap-2 font-bold text-[#0F2744]">
+                  <ClipboardList className="h-4 w-4 text-blue-600" />
+                  {t(language, "recentActivity")}
+                </div>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 {!data?.recent_activity.length ? (
-                  <p className="text-slate-500">Your recent assistant and document actions appear here.</p>
+                  <p className="text-slate-500">
+                    {tr(
+                      language,
+                      "Your recent assistant and document actions appear here.",
+                      "ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಸಹಾಯಕ ಮತ್ತು ದಾಖಲೆ ಚಟುವಟಿಕೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+                      "आपकी हालिया सहायक और दस्तावेज़ गतिविधियां यहां दिखेंगी।"
+                    )}
+                  </p>
                 ) : (
                   data.recent_activity.slice(0, 5).map((act, idx) => (
                     <div key={idx} className="rounded-lg bg-slate-50 p-2.5">
@@ -347,6 +431,8 @@ export const DashboardPage: React.FC = () => {
               </CardContent>
             </Card>
           </div>
+
+          <NotificationCenter />
         </>
       )}
     </AppShell>

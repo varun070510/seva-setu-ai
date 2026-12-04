@@ -13,6 +13,7 @@ import { DocumentsPage } from "./pages/DocumentsPage";
 import { TrackerPage } from "./pages/TrackerPage";
 import { InspectorPage } from "./pages/InspectorPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { NotificationSettingsPage } from "./pages/NotificationSettingsPage";
 import { SettingsPage } from "./pages/SettingsPage";
 
 export const App: React.FC = () => {
@@ -32,6 +33,7 @@ export const App: React.FC = () => {
           <Route path="/tracker" element={<TrackerPage />} />
           <Route path="/inspector" element={<InspectorPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/notifications/settings" element={<NotificationSettingsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

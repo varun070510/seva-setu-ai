@@ -1,9 +1,19 @@
 import axios from "axios";
 
+// In Vite dev mode, connect directly to backend port 8000 on 127.0.0.1 so
+// browser requests bypass Vite's Node proxy (which hits EPERM in sandbox) and
+// avoid macOS localhost IPv6 ::1 vs IPv4 127.0.0.1 mismatches.
+const devHost =
+  typeof window !== "undefined"
+    ? window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+      ? "127.0.0.1"
+      : window.location.hostname
+    : "127.0.0.1";
+
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.DEV && typeof window !== "undefined"
-    ? `${window.location.protocol}//${window.location.hostname}:8000`
+    ? `${window.location.protocol}//${devHost}:8000`
     : "");
 
 export const api = axios.create({
