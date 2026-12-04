@@ -1,0 +1,1271 @@
+[
+  {
+    "id": "csss-pm-usp",
+    "name": "PM-USP Central Sector Scheme of Scholarship for College and University Students",
+    "description": "Merit-cum-means central sector scholarship supporting meritorious Class XII graduates from low-income families pursuing regular undergraduate or postgraduate degree courses in recognized colleges and universities.",
+    "category": "Education",
+    "government_level": "Central",
+    "department": "Department of Higher Education, Ministry of Education",
+    "state_applicability": ["All India"],
+    "income_limit": 450000,
+    "income_summary": "Gross annual family income must not exceed ₹4.5 Lakh per annum.",
+    "age_min": null,
+    "age_max": null,
+    "age_summary": "No explicit upper age limit published; must join regular college immediately after Class XII (no drop year).",
+    "benefits": "Financial scholarship support for day-to-day higher education expenses (disbursed via Direct Benefit Transfer through the National Scholarship Portal).",
+    "application_process": "1. Register on the National Scholarship Portal (scholarships.gov.in) during the open academic window. 2. Complete Aadhaar-based e-KYC and One-Time Registration (OTR). 3. Submit Class XII board details, income certificate, and college enrollment verification.",
+    "application_deadline": "Annual NSP cycle (verify active window on scholarships.gov.in)",
+    "application_url": "https://scholarships.gov.in",
+    "source_url": "https://scholarships.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "annual_income",
+        "operator": "<=",
+        "expected_value": 450000,
+        "description": "Gross annual family income from all sources must not exceed ₹4,50,000.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "education",
+        "operator": "in",
+        "expected_value": ["undergraduate", "postgraduate", "engineering", "btech", "be", "degree", "college", "medical"],
+        "description": "Must be enrolled in a regular undergraduate or postgraduate degree course (diploma, distance, and online courses excluded).",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "class12_percentile",
+        "operator": ">=",
+        "expected_value": 80,
+        "description": "Must have scored above the 80th percentile in Class XII board examination in the respective stream.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Class 12 Marksheet / Board Certificate",
+        "description": "Verifies Class XII passing stream and above-80th-percentile merit eligibility.",
+        "mandatory": true,
+        "obtain_from": "Respective State/Central Education Board or DigiLocker"
+      },
+      {
+        "document_name": "Family Income Certificate",
+        "description": "Issued by a competent State/UT Revenue Authority confirming annual family income <= ₹4.5 Lakh.",
+        "mandatory": true,
+        "obtain_from": "Tehsildar / Nadakacheri / State e-District Portal"
+      },
+      {
+        "document_name": "Aadhaar Card or Approved Identity Proof",
+        "description": "Used for OTR and identity verification on the National Scholarship Portal.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Aadhaar-Seeded Bank Passbook",
+        "description": "Student's active savings account seeded with Aadhaar for Direct Benefit Transfer (DBT).",
+        "mandatory": true,
+        "obtain_from": "Student's Bank Branch"
+      },
+      {
+        "document_name": "Caste / Disability Certificate (if applicable)",
+        "description": "Required only when applying under SC/ST/OBC or PwD (40%+) reservation slots.",
+        "mandatory": false,
+        "obtain_from": "Competent District Revenue / Medical Authority"
+      }
+    ]
+  },
+  {
+    "id": "aicte-pragati",
+    "name": "AICTE Pragati Scholarship Scheme for Girl Students",
+    "description": "Central scholarship scheme implemented by AICTE to empower girl students pursuing technical degree or diploma education in AICTE-approved institutions.",
+    "category": "Education",
+    "government_level": "Central",
+    "department": "All India Council for Technical Education (AICTE), Ministry of Education",
+    "state_applicability": ["All India"],
+    "income_limit": 800000,
+    "income_summary": "Family income from all sources must not exceed ₹8 Lakh per annum.",
+    "age_min": null,
+    "age_max": null,
+    "age_summary": "Admitted to 1st year (or 2nd year lateral entry) of an AICTE-approved technical degree/diploma course.",
+    "benefits": "Scholarship financial assistance for tuition/incidental technical education expenses for up to two girl children per family via DBT.",
+    "application_process": "1. Apply online via the National Scholarship Portal (scholarships.gov.in) under AICTE schemes. 2. Upload admission letter, fee receipt, marksheets, and income certificate. 3. Institution verifies enrollment on NSP.",
+    "application_deadline": "Annual NSP cycle (verify active window on scholarships.gov.in)",
+    "application_url": "https://scholarships.gov.in",
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "gender",
+        "operator": "==",
+        "expected_value": "female",
+        "description": "Applicant must be a girl student (maximum two girl children per family).",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "annual_income",
+        "operator": "<=",
+        "expected_value": 800000,
+        "description": "Total annual family income must not exceed ₹8,00,000.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "education",
+        "operator": "in",
+        "expected_value": ["engineering", "technical_degree", "diploma", "btech", "be", "polytechnic", "undergraduate"],
+        "description": "Must be admitted to 1st year or 2nd year lateral entry of an AICTE-approved technical Degree or Diploma.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card",
+        "description": "Identity verification for NSP registration.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Income Certificate",
+        "description": "Issued by competent State/UT Authority for the preceding financial year (<= ₹8 Lakh).",
+        "mandatory": true,
+        "obtain_from": "Tehsildar / State Revenue Office"
+      },
+      {
+        "document_name": "DTE / Institution Admission Letter & Fee Receipt",
+        "description": "Admission proof and current academic year tuition fee payment receipt.",
+        "mandatory": true,
+        "obtain_from": "Admitting Technical Institution / Directorate of Technical Education"
+      },
+      {
+        "document_name": "Class 10th & 12th (or Diploma) Marksheets",
+        "description": "Qualifying examination marks cards.",
+        "mandatory": true,
+        "obtain_from": "Education Board / Institution"
+      },
+      {
+        "document_name": "Bank Passbook & Parent Declaration",
+        "description": "Aadhaar-seeded bank passbook and parent affidavit confirming <= 2 girl children availing the scheme.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch / Self-Signed Parent Declaration"
+      }
+    ]
+  },
+  {
+    "id": "karnataka-vidyasiri-ssp",
+    "name": "Karnataka Vidyasiri & Post-Matric Scholarship (SSP)",
+    "description": "Karnataka State Scholarship Portal (SSP) post-matric scholarship and Vidyasiri food & accommodation allowance for domicile SC, ST, Category-1, and OBC (2A/3A/3B) students pursuing post-matric, diploma, undergraduate, engineering, or PG courses.",
+    "category": "Education",
+    "government_level": "State",
+    "department": "Backward Classes Welfare Department & Social Welfare Department, Government of Karnataka",
+    "state_applicability": ["Karnataka"],
+    "income_limit": 250000,
+    "income_summary": "Annual family income limit up to ₹2.5 Lakh for SC/ST/Category-1 (₹1.0 Lakh–₹1.5 Lakh for OBC 2A/3A/3B depending on BCWD norms).",
+    "age_min": null,
+    "age_max": null,
+    "age_summary": "Enrolled in recognized post-matric courses (PUC, ITI, Diploma, UG, PG, Professional).",
+    "benefits": "Tuition fee reimbursement and Vidyasiri food and accommodation monthly stipend for eligible students not allotted government hostels.",
+    "application_process": "1. Create student account on Karnataka State Scholarship Portal (ssp.postmatric.karnataka.gov.in). 2. Complete Aadhaar e-KYC and enter Nadakacheri RD numbers for Caste and Income certificates. 3. Link Kutumba ID and institutional SSPID, then submit.",
+    "application_deadline": "Annual Karnataka SSP cycle (verify dates on ssp.postmatric.karnataka.gov.in)",
+    "application_url": "https://ssp.postmatric.karnataka.gov.in",
+    "source_url": "https://ssp.postmatric.karnataka.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "state",
+        "operator": "==",
+        "expected_value": "Karnataka",
+        "description": "Student must be a permanent resident / domicile of Karnataka.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "annual_income",
+        "operator": "<=",
+        "expected_value": 250000,
+        "description": "Family annual income <= ₹2,50,000 for SC/ST/Cat-1 (note: OBC 2A/3A/3B threshold is lower at ₹1,00,000–₹1,50,000; verify sub-category).",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "education",
+        "operator": "in",
+        "expected_value": ["puc", "iti", "diploma", "undergraduate", "postgraduate", "engineering", "btech", "be", "degree", "professional"],
+        "description": "Must be enrolled in a recognized post-matriculation course in Karnataka.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "social_category",
+        "operator": "in",
+        "expected_value": ["SC", "ST", "OBC", "Category-1", "2A", "3A", "3B"],
+        "description": "Must belong to an eligible notified SC, ST, Category-1, or OBC (2A/3A/3B) category.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card (NPCI/DBT Seeded)",
+        "description": "Linked to mobile number and bank account for e-KYC and DBT.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Caste & Income Certificates (with RD Numbers)",
+        "description": "Valid Karnataka Revenue certificates issued via Nadakacheri / Atalji Janasnehi Kendra.",
+        "mandatory": true,
+        "obtain_from": "Nadakacheri Portal / Taluk Office (Karnataka)"
+      },
+      {
+        "document_name": "Kutumba ID / Family e-ID",
+        "description": "Karnataka family registry ID required on the SSP portal.",
+        "mandatory": true,
+        "obtain_from": "Karnataka Kutumba Portal / Grama One / Karnataka One"
+      },
+      {
+        "document_name": "Previous Year Marksheet & College Fee Receipt",
+        "description": "Qualifying marks card and admission/SSPID fee receipt from current college.",
+        "mandatory": true,
+        "obtain_from": "College / University Administration"
+      },
+      {
+        "document_name": "Hostel Non-Allotment Proof (for Vidyasiri)",
+        "description": "Required if applying for Vidyasiri food and accommodation assistance.",
+        "mandatory": false,
+        "obtain_from": "College / Taluk Hostel Office"
+      }
+    ]
+  },
+  {
+    "id": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "description": "Central sector income support scheme providing ₹6,000 per year in three installments to all landholding farmer families owning cultivable land across India.",
+    "category": "Agriculture",
+    "government_level": "Central",
+    "department": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture & Farmers Welfare",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "No general income ceiling, but excludes Income Tax payers, institutional landholders, constitutional post holders, Group A/B/C government employees, and pensioners drawing >= ₹10,000/month.",
+    "age_min": 18,
+    "age_max": null,
+    "age_summary": "Adult landholding farmer family (husband, wife, minor children).",
+    "benefits": "₹6,000 per year transferred directly in three equal installments of ₹2,000 every four months via DBT.",
+    "application_process": "1. Visit pmkisan.gov.in -> Farmers Corner -> New Farmer Registration, or register via local Village Patwari / Revenue Official / Common Service Centre (CSC). 2. Complete mandatory Aadhaar e-KYC.",
+    "application_deadline": "Rolling registration (year-round)",
+    "application_url": "https://pmkisan.gov.in",
+    "source_url": "https://pmkisan.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "occupation",
+        "operator": "in",
+        "expected_value": ["farmer", "agriculture", "cultivator"],
+        "description": "Applicant must belong to a landholding farmer family.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "owns_cultivable_land",
+        "operator": "==",
+        "expected_value": true,
+        "description": "Must own cultivable land in their name as per state land records.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "is_income_tax_payer",
+        "operator": "==",
+        "expected_value": false,
+        "description": "Must not be an Income Tax payer in the last assessment year (economic exclusion criterion).",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card (e-KYC enabled)",
+        "description": "Mandatory for beneficiary identification and e-KYC.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Cultivable Land Ownership Records (RTC / Khasra / Khatauni)",
+        "description": "State revenue record establishing cultivable land title.",
+        "mandatory": true,
+        "obtain_from": "State Revenue Portal (e.g., Bhoomi in Karnataka) / Village Accountant"
+      },
+      {
+        "document_name": "Aadhaar-Seeded Bank Passbook",
+        "description": "Bank account enabled for DBT installment credits.",
+        "mandatory": true,
+        "obtain_from": "Farmer's Bank Branch"
+      },
+      {
+        "document_name": "Citizenship / Identity Proof (Voter ID / Ration Card)",
+        "description": "Supporting identity and family record.",
+        "mandatory": true,
+        "obtain_from": "Election Commission / State Food & Civil Supplies Dept"
+      }
+    ]
+  },
+  {
+    "id": "pmfby",
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "description": "Voluntary crop insurance scheme protecting farmers against crop yield loss from pre-sowing to post-harvest stages caused by natural calamities, pests, and diseases.",
+    "category": "Agriculture",
+    "government_level": "Central",
+    "department": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture & Farmers Welfare",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "No income limit; open to all farmers (including sharecroppers and tenant farmers) growing notified crops in notified areas.",
+    "age_min": 18,
+    "age_max": null,
+    "age_summary": "No upper age limit.",
+    "benefits": "Comprehensive crop loss coverage with heavily subsidized uniform farmer premiums: 2% for Kharif, 1.5% for Rabi, and 5% for annual commercial/horticultural crops.",
+    "application_process": "1. Apply online via pmfby.gov.in, or through lending banks / Common Service Centres (CSCs) before seasonal cut-off dates. 2. Submit land/tenancy record and crop sowing declaration.",
+    "application_deadline": "Seasonal Kharif/Rabi cut-off dates published on pmfby.gov.in",
+    "application_url": "https://pmfby.gov.in",
+    "source_url": "https://pmfby.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "occupation",
+        "operator": "in",
+        "expected_value": ["farmer", "agriculture", "cultivator", "tenant_farmer", "sharecropper"],
+        "description": "Must be a farmer, sharecropper, or tenant farmer cultivating notified crops.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Identity Proof (Aadhaar / Voter ID / PAN)",
+        "description": "Valid government ID for farmer enrollment.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / ECI / Income Tax Dept"
+      },
+      {
+        "document_name": "Land Ownership Record or Tenancy Agreement",
+        "description": "Khata/Khasra/RTC land proof or valid lease agreement for tenant farmers.",
+        "mandatory": true,
+        "obtain_from": "State Revenue Department / Landowner Lease Agreement"
+      },
+      {
+        "document_name": "Crop Sowing Certificate / Declaration",
+        "description": "Declaration of crop sown in the notified area.",
+        "mandatory": true,
+        "obtain_from": "Local Agriculture Officer / Village Revenue Official"
+      },
+      {
+        "document_name": "Aadhaar-Seeded Bank Passbook",
+        "description": "Account for DBT insurance claim payout.",
+        "mandatory": true,
+        "obtain_from": "Farmer's Bank Branch"
+      }
+    ]
+  },
+  {
+    "id": "kisan-credit-card",
+    "name": "Kisan Credit Card (KCC) Scheme",
+    "description": "Institutional agricultural credit scheme providing timely, affordable short-term working capital and allied-sector loans (crop cultivation, post-harvest, dairy, fisheries) with interest subvention.",
+    "category": "Agriculture",
+    "government_level": "Central",
+    "department": "Ministry of Agriculture & Farmers Welfare and Department of Financial Services",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "No income ceiling; open to owner-cultivators, tenant farmers, sharecroppers, SHGs, and animal husbandry/fisheries farmers.",
+    "age_min": 18,
+    "age_max": 75,
+    "age_summary": "Adult farmers (bank co-borrower norms may apply above age 60/75 depending on lending bank).",
+    "benefits": "Short-term crop loans with interest subvention and prompt repayment incentive lowering effective interest rate to 4% p.a., plus RuPay ATM debit card.",
+    "application_process": "1. Apply via commercial bank, RRB, cooperative bank branch, or JanSamarth / PM-KISAN KCC portal. 2. Submit filled KCC application with landholding and identity proof.",
+    "application_deadline": "Rolling (year-round)",
+    "application_url": "https://www.myscheme.gov.in",
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "occupation",
+        "operator": "in",
+        "expected_value": ["farmer", "agriculture", "cultivator", "tenant_farmer", "sharecropper", "dairy", "fisheries", "animal_husbandry"],
+        "description": "Must be engaged in crop cultivation, tenant farming, animal husbandry, or fisheries.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 18,
+        "description": "Applicant must be at least 18 years old to enter into a bank credit contract.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Filled KCC Application Form",
+        "description": "Standard Kisan Credit Card loan application.",
+        "mandatory": true,
+        "obtain_from": "Lending Bank Branch / CSC"
+      },
+      {
+        "document_name": "Identity & Address Proof (Aadhaar / PAN / Voter ID)",
+        "description": "KYC documentation for the lending bank.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / ECI / Income Tax Dept"
+      },
+      {
+        "document_name": "Land Holding / Lease Proof",
+        "description": "Revenue records or certified tenancy proof.",
+        "mandatory": true,
+        "obtain_from": "State Revenue Department"
+      },
+      {
+        "document_name": "Passport-Size Photographs",
+        "description": "Recent photographs of the applicant.",
+        "mandatory": true,
+        "obtain_from": "Applicant"
+      }
+    ]
+  },
+  {
+    "id": "pmkvy-4",
+    "name": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)",
+    "description": "Flagship skill development scheme of the Ministry of Skill Development and Entrepreneurship offering free industry-aligned short-term training, upskilling/reskilling, and NSQF certification.",
+    "category": "Skill development",
+    "government_level": "Central",
+    "department": "Ministry of Skill Development and Entrepreneurship (MSDE)",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "No income restriction; open to unemployed youth, school/college dropouts, and workers seeking upskilling.",
+    "age_min": 15,
+    "age_max": 45,
+    "age_summary": "Working-age youth and adults (typically 15–45 years depending on job role).",
+    "benefits": "Free skill training in high-demand sectors, Recognition of Prior Learning (RPL), NSQF certification, and placement/entrepreneurship support via Skill India Digital.",
+    "application_process": "1. Register on Skill India Digital Portal (skillindiadigital.gov.in) using Aadhaar e-KYC. 2. Browse available PMKVY 4.0 courses and nearby training centres. 3. Enroll and complete training + assessment.",
+    "application_deadline": "Rolling enrollment per batch on skillindiadigital.gov.in",
+    "application_url": "https://www.skillindiadigital.gov.in",
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "occupation",
+        "operator": "in",
+        "expected_value": ["unemployed", "student", "dropout", "job_seeker", "youth", "worker", "graduate"],
+        "description": "Targeted at unemployed youth, dropouts, graduates, and workers seeking upskilling.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 15,
+        "description": "Applicant must be at least 15 years old.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "age",
+        "operator": "<=",
+        "expected_value": 45,
+        "description": "Standard target age group up to 45 years.",
+        "is_mandatory": false
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card",
+        "description": "Mandatory for Skill India Digital registration and biometric/OTP attendance.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Educational Qualification Proof",
+        "description": "School/college marksheets or certificates matching selected job-role prerequisites.",
+        "mandatory": true,
+        "obtain_from": "School / University"
+      },
+      {
+        "document_name": "Aadhaar-Linked Bank Account Passbook",
+        "description": "Required if course includes DBT travel/assessment allowances.",
+        "mandatory": true,
+        "obtain_from": "Applicant's Bank Branch"
+      }
+    ]
+  },
+  {
+    "id": "naps",
+    "name": "National Apprenticeship Promotion Scheme (NAPS)",
+    "description": "Central apprenticeship scheme combining practical on-the-job industrial training with formal certification and monthly stipend co-funding via DBT.",
+    "category": "Employment",
+    "government_level": "Central",
+    "department": "Ministry of Skill Development and Entrepreneurship (MSDE)",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "No income ceiling.",
+    "age_min": 14,
+    "age_max": 35,
+    "age_summary": "Minimum 14 years (18 years for hazardous trades); upper age aligned up to 35 years for government stipend support.",
+    "benefits": "Central Government contributes 25% of prescribed monthly stipend (up to ₹1,500/month) directly via DBT alongside employer stipend and NCVT/industry certification.",
+    "application_process": "1. Register as a Candidate on apprenticeshipindia.gov.in and complete Aadhaar e-KYC. 2. Apply to listed apprenticeship opportunities across industries. 3. Sign digital apprenticeship contract.",
+    "application_deadline": "Rolling year-round opportunities on apprenticeshipindia.gov.in",
+    "application_url": "https://www.apprenticeshipindia.gov.in",
+    "source_url": "https://www.apprenticeshipindia.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 14,
+        "description": "Minimum age is 14 years (18 years for designated hazardous industries).",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "age",
+        "operator": "<=",
+        "expected_value": 35,
+        "description": "Upper age limit up to 35 years for NAPS stipend support.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "education",
+        "operator": "in",
+        "expected_value": ["5th_pass", "8th", "10th", "12th", "iti", "diploma", "graduate", "undergraduate", "engineering", "btech", "be", "degree"],
+        "description": "Minimum 5th standard pass (for optional trades) or ITI/Diploma/Graduate for designated trades.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card (linked with mobile & bank)",
+        "description": "Required for candidate e-KYC and DBT stipend.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Educational / Technical Qualification Certificates",
+        "description": "School marksheets, ITI certificate, Diploma, or Degree certificate.",
+        "mandatory": true,
+        "obtain_from": "School / ITI / University"
+      },
+      {
+        "document_name": "Bank Account Details (Aadhaar-seeded)",
+        "description": "For receiving government DBT stipend share.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch"
+      }
+    ]
+  },
+  {
+    "id": "pmegp",
+    "name": "Prime Minister's Employment Generation Programme (PMEGP)",
+    "description": "Credit-linked subsidy program administered by KVIC to help unemployed youth and traditional artisans establish new self-employment micro-enterprises in manufacturing, business, or services.",
+    "category": "Employment",
+    "government_level": "Central",
+    "department": "Khadi and Village Industries Commission (KVIC), Ministry of MSME",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "No income ceiling; margin money subsidy varies (15%–35%) by general/special category and urban/rural area.",
+    "age_min": 18,
+    "age_max": null,
+    "age_summary": "Applicant must be above 18 years of age.",
+    "benefits": "Bank loan with 15%–35% margin money subsidy for new micro-enterprises (up to ₹50 lakh project cost in manufacturing and ₹20 lakh in service/business).",
+    "application_process": "1. Apply online on kviconline.gov.in (PMEGP e-Portal). 2. Upload DPR, Aadhaar, PAN, and category certificates. 3. District Task Force / KVIC forwards viable projects to financing bank.",
+    "application_deadline": "Rolling applications (year-round)",
+    "application_url": "https://www.kviconline.gov.in",
+    "source_url": "https://www.kviconline.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 18,
+        "description": "Applicant must be at least 18 years of age.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card & PAN Card",
+        "description": "Mandatory identity and tax verification for enterprise loan subsidy.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Income Tax Dept"
+      },
+      {
+        "document_name": "Detailed Project Report (DPR)",
+        "description": "Financial and operational plan for the proposed manufacturing or service unit.",
+        "mandatory": true,
+        "obtain_from": "Applicant / KVIC EDP Facilitation Center"
+      },
+      {
+        "document_name": "8th Pass Educational Certificate (for larger projects)",
+        "description": "Required if project cost exceeds ₹10 lakh (manufacturing) or ₹5 lakh (service).",
+        "mandatory": false,
+        "obtain_from": "School / Education Board"
+      },
+      {
+        "document_name": "Social/Special Category & Rural Area Certificate (if applicable)",
+        "description": "For claiming higher 25%–35% margin money subsidy.",
+        "mandatory": false,
+        "obtain_from": "Tehsildar / Local Revenue Authority"
+      }
+    ]
+  },
+  {
+    "id": "karnataka-yuva-nidhi",
+    "name": "Yuva Nidhi Scheme (Karnataka)",
+    "description": "Karnataka State unemployment assistance guarantee scheme providing monthly financial support to recent unemployed graduates and diploma holders domiciled in Karnataka.",
+    "category": "Financial assistance",
+    "government_level": "State",
+    "department": "Department of Skill Development, Entrepreneurship and Livelihood, Government of Karnataka",
+    "state_applicability": ["Karnataka"],
+    "income_limit": null,
+    "income_summary": "No explicit family income cap, provided applicant is unemployed for 180+ days after final exam and not enrolled in higher studies or self-employed.",
+    "age_min": null,
+    "age_max": null,
+    "age_summary": "Recent UG/PG degree or diploma pass-outs domiciled in Karnataka.",
+    "benefits": "₹3,000/month for unemployed degree holders and ₹1,500/month for diploma holders for up to 2 years or until obtaining employment.",
+    "application_process": "1. Log in to Seva Sindhu Guarantee Portal (sevasindhugs.karnataka.gov.in). 2. Verify Aadhaar, Karnataka study certificates (6+ years), and university registration/USN. 3. Submit monthly self-declaration.",
+    "application_deadline": "Rolling via Seva Sindhu portal",
+    "application_url": "https://sevasindhugs.karnataka.gov.in",
+    "source_url": "https://sevasindhugs.karnataka.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "state",
+        "operator": "==",
+        "expected_value": "Karnataka",
+        "description": "Must be a Karnataka domicile with at least 6 years of education completed in Karnataka.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "education",
+        "operator": "in",
+        "expected_value": ["graduate", "degree", "diploma", "postgraduate", "engineering", "btech", "be"],
+        "description": "Must have passed a regular Degree (UG/PG) or Diploma from a recognized institution.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "occupation",
+        "operator": "in",
+        "expected_value": ["unemployed", "job_seeker"],
+        "description": "Must have remained unemployed for at least 180 days post-results and not be employed, self-employed, or pursuing higher education.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card & NPCI-Mapped Bank Passbook",
+        "description": "Active bank account mapped to Aadhaar via NPCI for monthly DBT.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Bank Branch"
+      },
+      {
+        "document_name": "Degree/Diploma Certificate & Final Marks Card",
+        "description": "With university registration/USN number and SSLC/PUC marks cards.",
+        "mandatory": true,
+        "obtain_from": "University / Board of Technical Education"
+      },
+      {
+        "document_name": "Karnataka Domicile / 6-Year Study Certificate",
+        "description": "Proves at least 6 years of schooling/study in Karnataka.",
+        "mandatory": true,
+        "obtain_from": "Educational Institutions / Nadakacheri"
+      },
+      {
+        "document_name": "Unemployment Self-Declaration",
+        "description": "Declaring non-employment and non-enrollment in higher studies.",
+        "mandatory": true,
+        "obtain_from": "Generated on Seva Sindhu Portal"
+      }
+    ]
+  },
+  {
+    "id": "ab-pmjay",
+    "name": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+    "description": "World's largest publicly funded health assurance scheme providing cashless secondary and tertiary hospitalization cover up to ₹5 lakh per family per year, including universal coverage for senior citizens aged 70+.",
+    "category": "Healthcare",
+    "government_level": "Central",
+    "department": "National Health Authority (NHA), Ministry of Health & Family Welfare",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "Targeted at SECC-2011 deprived/BPL households, AND universally covers all senior citizens aged 70+ irrespective of income.",
+    "age_min": null,
+    "age_max": null,
+    "age_summary": "No age cap for SECC-2011 families; universal senior citizen tier applies at age >= 70.",
+    "benefits": "Up to ₹5,00,000 per family per year cashless hospitalization cover across empanelled public and private hospitals nationwide.",
+    "application_process": "1. Check eligibility on beneficiary.nha.gov.in or pmjay.gov.in using mobile/ration card/Aadhaar. 2. Complete e-KYC via Ayushman App or nearest CSC / empanelled hospital Ayushman Mitra to download Ayushman Card.",
+    "application_deadline": "Rolling (year-round)",
+    "application_url": "https://pmjay.gov.in",
+    "source_url": "https://pmjay.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "pmjay_eligible",
+        "operator": "any_of",
+        "expected_value": [
+          {"field_name": "age", "operator": ">=", "expected_value": 70},
+          {"field_name": "bpl_status", "operator": "==", "expected_value": true}
+        ],
+        "description": "Eligible if senior citizen aged 70+ (irrespective of income) OR household falls under BPL / SECC-2011 deprived criteria.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card",
+        "description": "Mandatory for e-KYC and age/identity verification.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Ration Card / Family Identification",
+        "description": "Required for SECC/family linkage (senior citizens 70+ can verify individually via Aadhaar).",
+        "mandatory": false,
+        "obtain_from": "State Food & Civil Supplies Department"
+      },
+      {
+        "document_name": "Aadhaar-Linked Mobile Number",
+        "description": "For OTP-based Ayushman Card generation.",
+        "mandatory": true,
+        "obtain_from": "Applicant"
+      }
+    ]
+  },
+  {
+    "id": "pmay-u",
+    "name": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
+    "description": "Central urban housing mission supporting EWS, LIG, and MIG urban households who do not own a pucca house anywhere in India through financial assistance and interest subsidies.",
+    "category": "Housing",
+    "government_level": "Central",
+    "department": "Ministry of Housing and Urban Affairs (MoHUA)",
+    "state_applicability": ["All India"],
+    "income_limit": 900000,
+    "income_summary": "EWS up to ₹3 Lakh, LIG ₹3 Lakh–₹6 Lakh, MIG up to ₹9 Lakh annual household income.",
+    "age_min": 18,
+    "age_max": null,
+    "age_summary": "Adult family applicant (beneficiary family must not own a pucca house anywhere in India).",
+    "benefits": "Central assistance / interest subsidy for house construction, purchase, or enhancement under BLC, AHP, ISS, and ARH verticals.",
+    "application_process": "1. Apply online through the PMAY-U portal (pmaymis.gov.in) or via local Urban Local Body (ULB) / CSC. 2. Submit Aadhaar details, income proof, and no-pucca-house declaration.",
+    "application_deadline": "Active under PMAY-U 2.0 guidelines (verify local ULB cycles on pmaymis.gov.in)",
+    "application_url": "https://pmaymis.gov.in",
+    "source_url": "https://pmaymis.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "area_type",
+        "operator": "==",
+        "expected_value": "urban",
+        "description": "Household must reside in a statutory town / notified urban area.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "annual_income",
+        "operator": "<=",
+        "expected_value": 900000,
+        "description": "Annual household income within EWS (<= ₹3L), LIG (<= ₹6L), or MIG (<= ₹9L) limits.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "owns_pucca_house",
+        "operator": "==",
+        "expected_value": false,
+        "description": "Beneficiary family must not own a pucca house anywhere in India.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Cards of All Family Members",
+        "description": "Mandatory deduplication check across family members.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Household Income Proof",
+        "description": "Income certificate, salary slips, or informal worker income affidavit.",
+        "mandatory": true,
+        "obtain_from": "Competent State Authority / Employer"
+      },
+      {
+        "document_name": "No-Pucca-House Affidavit / Self-Declaration",
+        "description": "Declaring the family owns no all-weather pucca house in India.",
+        "mandatory": true,
+        "obtain_from": "Self-Declaration / Notary"
+      },
+      {
+        "document_name": "Bank Passbook & Land/Property Papers (if BLC)",
+        "description": "For DBT subsidy transfer and site ownership verification.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch / Municipal Revenue Office"
+      }
+    ]
+  },
+  {
+    "id": "pmay-g",
+    "name": "Pradhan Mantri Awas Yojana – Gramin (PMAY-G)",
+    "description": "Rural housing program providing direct financial assistance to houseless rural families and families living in zero, one, or two-room kutcha dwellings to build a pucca house with basic amenities.",
+    "category": "Housing",
+    "government_level": "Central",
+    "department": "Ministry of Rural Development",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "Targeted at SECC-deprived rural houseless/kutcha-house households; excludes income tax payers and formal sector employees.",
+    "age_min": 18,
+    "age_max": null,
+    "age_summary": "Adult rural household beneficiary.",
+    "benefits": "Financial grant transferred in installments via DBT for pucca house construction plus convergence with MGNREGA wage support and Swachh Bharat Mission toilet assistance.",
+    "application_process": "1. Eligibility is identified through Gram Sabha / Awaas+ and SECC verification at the Gram Panchayat level. 2. Submit Aadhaar consent, MGNREGA Job Card, and Aadhaar-seeded bank details at Gram Panchayat / Block office.",
+    "application_deadline": "Phase-wise Gram Sabha / Awaas+ survey verification (pmayg.nic.in)",
+    "application_url": "https://pmayg.nic.in",
+    "source_url": "https://pmayg.nic.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "area_type",
+        "operator": "==",
+        "expected_value": "rural",
+        "description": "Household must reside in a rural area.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "owns_pucca_house",
+        "operator": "==",
+        "expected_value": false,
+        "description": "Must be houseless or residing in kutcha wall/roof housing.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "is_income_tax_payer",
+        "operator": "==",
+        "expected_value": false,
+        "description": "Excludes income tax payers under SECC exclusion rules.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card & Aadhaar Consent Form",
+        "description": "Beneficiary identity and consent for housing registry.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Gram Panchayat"
+      },
+      {
+        "document_name": "MGNREGA Job Card Number",
+        "description": "Required for unskilled labor wage component convergence.",
+        "mandatory": true,
+        "obtain_from": "Gram Panchayat"
+      },
+      {
+        "document_name": "Aadhaar-Seeded Bank Passbook",
+        "description": "For DBT construction installment disbursement.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch"
+      },
+      {
+        "document_name": "Swachh Bharat Mission (SBM) Registration",
+        "description": "For integrated household toilet assistance.",
+        "mandatory": false,
+        "obtain_from": "Gram Panchayat / SBM Portal"
+      }
+    ]
+  },
+  {
+    "id": "pmuy",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "description": "Clean cooking fuel welfare scheme providing deposit-free LPG connections, a free first refill, and a two-burner stove to adult women of poor and deprived households.",
+    "category": "Women and child welfare",
+    "government_level": "Central",
+    "department": "Ministry of Petroleum and Natural Gas",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "Targeted at BPL, AAY, SC/ST, PMAY-G, MBC, or poor households under 14-point deprivation criteria.",
+    "age_min": 18,
+    "age_max": null,
+    "age_summary": "Applicant must be an adult woman aged 18 years or older.",
+    "benefits": "Deposit-free LPG connection covering cylinder security deposit, pressure regulator, hose, free first refill, and stove.",
+    "application_process": "1. Apply online via pmuy.gov.in or at nearest LPG distributor (Indane, Bharatgas, HP Gas). 2. Submit KYC form, Aadhaar, Ration Card, and bank passbook.",
+    "application_deadline": "Rolling (subject to OMC distributor connection processing)",
+    "application_url": "https://www.pmuy.gov.in",
+    "source_url": "https://www.pmuy.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "gender",
+        "operator": "==",
+        "expected_value": "female",
+        "description": "Applicant must be an adult woman.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 18,
+        "description": "Minimum age of 18 years.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "has_existing_lpg",
+        "operator": "==",
+        "expected_value": false,
+        "description": "Household must not already hold an active LPG connection.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "bpl_status",
+        "operator": "==",
+        "expected_value": true,
+        "description": "Household must qualify under BPL / AAY / SC-ST / PMAY-G / poor household criteria.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Ujjwala KYC Application Form",
+        "description": "Standard LPG connection KYC form.",
+        "mandatory": true,
+        "obtain_from": "pmuy.gov.in / Nearest LPG Distributor"
+      },
+      {
+        "document_name": "Aadhaar Card (Proof of Identity & Address)",
+        "description": "Applicant's Aadhaar card.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "State Ration Card / Family Composition Document",
+        "description": "Certifies adult household composition and deprivation category.",
+        "mandatory": true,
+        "obtain_from": "State Food & Civil Supplies Department"
+      },
+      {
+        "document_name": "Bank Account Passbook",
+        "description": "For LPG subsidy DBT credits.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch"
+      }
+    ]
+  },
+  {
+    "id": "pmmvy",
+    "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "description": "Maternity benefit DBT program providing wage-loss compensation and nutrition support to pregnant women and lactating mothers from socially and economically vulnerable households.",
+    "category": "Women and child welfare",
+    "government_level": "Central",
+    "department": "Ministry of Women and Child Development",
+    "state_applicability": ["All India"],
+    "income_limit": 800000,
+    "income_summary": "Targeted at women from marginalized sections (SC/ST, BPL, PM-JAY, e-Shram, MGNREGA, PM-KISAN, or family net income < ₹8 Lakh/year).",
+    "age_min": 19,
+    "age_max": null,
+    "age_summary": "Pregnant and lactating women aged 19 years or above.",
+    "benefits": "₹5,000 cash incentive in two installments for first live birth, and ₹6,000 for second child if the second child is a girl.",
+    "application_process": "1. Register through nearest Anganwadi Centre / ASHA worker or online via pmmvy.wcd.gov.in. 2. Submit MCP card, Aadhaar, bank passbook, and category/income proof.",
+    "application_deadline": "Apply within prescribed pregnancy/post-delivery registration timeline",
+    "application_url": "https://pmmvy.wcd.gov.in",
+    "source_url": "https://pmmvy.wcd.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "gender",
+        "operator": "==",
+        "expected_value": "female",
+        "description": "Applicant must be a pregnant woman or lactating mother.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 19,
+        "description": "Minimum age of 19 years.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "annual_income",
+        "operator": "<=",
+        "expected_value": 800000,
+        "description": "Family net annual income below ₹8,00,000 (or qualifying SC/ST/BPL/PM-JAY/e-Shram status).",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card",
+        "description": "Identity authentication for beneficiary.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Mother and Child Protection (MCP) Card",
+        "description": "Issued upon early pregnancy registration at health/Anganwadi center.",
+        "mandatory": true,
+        "obtain_from": "Anganwadi Centre / Primary Health Centre"
+      },
+      {
+        "document_name": "Aadhaar-Seeded Bank / Post Office Passbook",
+        "description": "For receiving DBT installments.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch / India Post"
+      },
+      {
+        "document_name": "Eligibility Category / Income Proof",
+        "description": "BPL card, PM-JAY card, e-Shram card, MGNREGA card, or Income Certificate (< ₹8L).",
+        "mandatory": true,
+        "obtain_from": "Competent State / Central Issuing Portal"
+      }
+    ]
+  },
+  {
+    "id": "karnataka-gruha-lakshmi",
+    "name": "Gruha Lakshmi Scheme (Karnataka)",
+    "description": "Karnataka State women empowerment guarantee scheme providing ₹2,000 monthly DBT financial assistance to the woman head of eligible families listed on Antyodaya, BPL, or APL ration cards.",
+    "category": "Women and child welfare",
+    "government_level": "State",
+    "department": "Department of Women and Child Development, Government of Karnataka",
+    "state_applicability": ["Karnataka"],
+    "income_limit": null,
+    "income_summary": "No explicit income slab, but excludes families where the woman or her husband pays Income Tax or files GST returns.",
+    "age_min": 18,
+    "age_max": null,
+    "age_summary": "Adult woman registered as head of family on state ration card.",
+    "benefits": "₹2,000 per month transferred directly via DBT to the woman head of household.",
+    "application_process": "1. Apply via Seva Sindhu Guarantee Portal (sevasindhugs.karnataka.gov.in) or Karnataka One / Grama One / Bapuji Seva Kendra. 2. Verify Ration Card head-of-family entry and Aadhaar-linked bank passbook.",
+    "application_deadline": "Rolling via Seva Sindhu portal",
+    "application_url": "https://sevasindhugs.karnataka.gov.in",
+    "source_url": "https://sevasindhugs.karnataka.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "state",
+        "operator": "==",
+        "expected_value": "Karnataka",
+        "description": "Applicant must be a permanent resident of Karnataka.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "gender",
+        "operator": "==",
+        "expected_value": "female",
+        "description": "Must be the woman registered as head of family on the Karnataka Ration Card.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "is_income_tax_payer",
+        "operator": "==",
+        "expected_value": false,
+        "description": "Neither applicant nor her spouse may be an Income Tax or GST payer.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Karnataka Ration Card (Antyodaya / BPL / APL)",
+        "description": "Identifies the applicant as head of the family.",
+        "mandatory": true,
+        "obtain_from": "Karnataka Food, Civil Supplies & Consumer Affairs Dept"
+      },
+      {
+        "document_name": "Aadhaar Card (Applicant & Spouse if applicable)",
+        "description": "Identity verification and e-KYC.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Aadhaar-Seeded Bank Passbook",
+        "description": "Active bank account linked to Aadhaar for ₹2,000 monthly DBT.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch"
+      }
+    ]
+  },
+  {
+    "id": "ignoaps",
+    "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+    "description": "Central social assistance pension scheme under NSAP providing monthly pension support to senior citizens aged 60 years and above belonging to Below Poverty Line (BPL) households.",
+    "category": "Social welfare",
+    "government_level": "Central",
+    "department": "Ministry of Rural Development (NSAP)",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "Applicant must belong to a household living Below Poverty Line (BPL).",
+    "age_min": 60,
+    "age_max": null,
+    "age_summary": "Must be 60 years of age or older (higher Central pension slab at age 80+).",
+    "benefits": "Central assistance of ₹200/month (ages 60–79) and ₹500/month (age 80+), supplemented by State Government top-up pensions in most states.",
+    "application_process": "1. Apply through local Gram Panchayat, Municipal Corporation, Block/Taluk Revenue Office, or State Social Security Portal / UMANG. 2. Submit BPL certificate, age proof, and bank/post office passbook.",
+    "application_deadline": "Rolling (year-round)",
+    "application_url": "https://nsap.nic.in",
+    "source_url": "https://nsap.nic.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 60,
+        "description": "Applicant must be 60 years of age or older.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "bpl_status",
+        "operator": "==",
+        "expected_value": true,
+        "description": "Must belong to a household living Below Poverty Line (BPL).",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "BPL Card / BPL Certificate",
+        "description": "Verifies Below Poverty Line household status.",
+        "mandatory": true,
+        "obtain_from": "State Food & Civil Supplies / Revenue Office"
+      },
+      {
+        "document_name": "Age Proof Certificate",
+        "description": "Aadhaar Card, Birth Certificate, or Voter ID confirming age >= 60.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Municipal Registrar / ECI"
+      },
+      {
+        "document_name": "Aadhaar-Linked Bank or Post Office Passbook",
+        "description": "For monthly pension DBT disbursement.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch / India Post"
+      },
+      {
+        "document_name": "Passport-Size Photographs",
+        "description": "Recent applicant photos for pension sanction record.",
+        "mandatory": true,
+        "obtain_from": "Applicant"
+      }
+    ]
+  },
+  {
+    "id": "rashtriya-vayoshri",
+    "name": "Rashtriya Vayoshri Yojana (RVY)",
+    "description": "Central sector scheme providing free physical aids and assisted-living devices (walking sticks, spectacles, hearing aids, wheelchairs, dentures) to senior citizens experiencing age-related disabilities.",
+    "category": "Social welfare",
+    "government_level": "Central",
+    "department": "Department of Social Justice & Empowerment, Ministry of Social Justice and Empowerment",
+    "state_applicability": ["All India"],
+    "income_limit": 180000,
+    "income_summary": "Must belong to BPL category OR have monthly family income <= ₹15,000 (₹1,80,000/year).",
+    "age_min": 60,
+    "age_max": null,
+    "age_summary": "Senior citizen aged 60 years or above.",
+    "benefits": "Free high-quality assisted living devices (walking sticks, elbow crutches, walkers, tripods, hearing aids, wheelchairs, artificial dentures, spectacles) distributed via ALIMCO assessment camps.",
+    "application_process": "1. Apply through District Social Welfare Office or attend ALIMCO identification & assessment camps. 2. Submit Aadhaar, BPL/income proof (or old-age pension proof), and undergo medical assessment.",
+    "application_deadline": "District camp schedule announced by District Administration / ALIMCO",
+    "application_url": "https://socialjustice.gov.in",
+    "source_url": "https://socialjustice.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 60,
+        "description": "Applicant must be a senior citizen aged 60 years or above.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "rvy_economic_check",
+        "operator": "any_of",
+        "expected_value": [
+          {"field_name": "bpl_status", "operator": "==", "expected_value": true},
+          {"field_name": "annual_income", "operator": "<=", "expected_value": 180000}
+        ],
+        "description": "Must belong to BPL category OR have annual family income <= ₹1,80,000 (₹15,000/month).",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "Aadhaar Card",
+        "description": "Mandatory identity and age proof.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "BPL Card / Income Certificate (<= ₹15,000/month) / Old Age Pension Proof",
+        "description": "Establishes economic eligibility at district camp.",
+        "mandatory": true,
+        "obtain_from": "Revenue Authority / NSAP Pension Record"
+      },
+      {
+        "document_name": "Medical Assessment / Infirmity Report",
+        "description": "Confirms age-related physical disability or infirmity (conducted during ALIMCO camps or via specialist certificate).",
+        "mandatory": false,
+        "obtain_from": "ALIMCO Assessment Camp / Government Hospital"
+      }
+    ]
+  },
+  {
+    "id": "atal-pension-yojana",
+    "name": "Atal Pension Yojana (APY)",
+    "description": "Government-backed voluntary contributory pension scheme focused on unorganized sector workers, guaranteeing a fixed monthly pension between ₹1,000 and ₹5,000 after age 60.",
+    "category": "Financial assistance",
+    "government_level": "Central",
+    "department": "Department of Financial Services, Ministry of Finance / PFRDA",
+    "state_applicability": ["All India"],
+    "income_limit": null,
+    "income_summary": "Open to non-income-tax-paying Indian citizens with a savings bank or post office account.",
+    "age_min": 18,
+    "age_max": 40,
+    "age_summary": "Subscriber entry age must be between 18 and 40 years (pension begins at age 60).",
+    "benefits": "Guaranteed monthly pension of ₹1,000 to ₹5,000 from age 60, lifetime spouse continuation, and return of pension corpus to nominee.",
+    "application_process": "1. Visit your bank branch, post office, or bank mobile banking portal / e-NPS APY interface. 2. Submit APY registration form with Aadhaar, savings account auto-debit mandate, spouse, and nominee details.",
+    "application_deadline": "Rolling (year-round)",
+    "application_url": "https://www.jansuraksha.gov.in",
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified_at": "2026-12-04",
+    "verification_status": "verified",
+    "rules": [
+      {
+        "field_name": "age",
+        "operator": ">=",
+        "expected_value": 18,
+        "description": "Minimum entry age is 18 years.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "age",
+        "operator": "<=",
+        "expected_value": 40,
+        "description": "Maximum entry age is 40 years.",
+        "is_mandatory": true
+      },
+      {
+        "field_name": "is_income_tax_payer",
+        "operator": "==",
+        "expected_value": false,
+        "description": "Income-tax payers are not eligible to join Atal Pension Yojana.",
+        "is_mandatory": true
+      }
+    ],
+    "required_documents": [
+      {
+        "document_name": "APY Registration Form",
+        "description": "Signed authorization for periodic auto-debit contribution.",
+        "mandatory": true,
+        "obtain_from": "Bank Branch / Post Office / jansuraksha.gov.in"
+      },
+      {
+        "document_name": "Aadhaar Card",
+        "description": "Primary identity and address proof.",
+        "mandatory": true,
+        "obtain_from": "UIDAI / Aadhaar Seva Kendra"
+      },
+      {
+        "document_name": "Savings Bank / Post Office Account Details",
+        "description": "Active savings account with linked mobile number and nominee/spouse details.",
+        "mandatory": true,
+        "obtain_from": "Applicant's Bank / Post Office"
+      }
+    ]
+  }
+]

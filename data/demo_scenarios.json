@@ -1,0 +1,115 @@
+[
+  {
+    "id": "scenario-1-engineering-student",
+    "title": "Engineering Student Seeking Scholarships",
+    "citizen_persona": "Aarav Kumar, 20, B.E. Engineering Student from Bengaluru, Karnataka",
+    "prompt": "I am a 20-year-old engineering student from Karnataka. My family's annual income is ₹1.5 lakh. I need financial assistance for my education.",
+    "profile": {
+      "age": 20,
+      "state": "Karnataka",
+      "district": "Bengaluru Urban",
+      "occupation": "student",
+      "education": "engineering",
+      "annual_income": 150000,
+      "gender": "male",
+      "social_category": "OBC"
+    },
+    "expected_schemes": [
+      "csss-pm-usp",
+      "karnataka-vidyasiri-ssp"
+    ],
+    "expected_behavior": "Discovers Central Sector Scheme (income <= 4.5L) and Karnataka Vidyasiri/SSP (Karnataka engineering student); marks Class 12 percentile or exact sub-category (Category-1 vs 2A/3A/3B) as UNKNOWN if not specified rather than guessing."
+  },
+  {
+    "id": "scenario-2-farmer-assistance",
+    "title": "Farmer Looking for Agricultural Assistance",
+    "citizen_persona": "Ramesh Gowda, 44, Smallholder Farmer from Mandya, Karnataka",
+    "prompt": "I am a 44-year-old farmer from Mandya, Karnataka cultivating 2 acres of land. My annual household income is ₹1.2 lakh and I do not pay income tax. Which crop insurance, income support, or farm loan schemes can I apply for?",
+    "profile": {
+      "age": 44,
+      "state": "Karnataka",
+      "district": "Mandya",
+      "occupation": "farmer",
+      "education": "10th",
+      "annual_income": 120000,
+      "owns_cultivable_land": true,
+      "is_income_tax_payer": false
+    },
+    "expected_schemes": [
+      "pm-kisan",
+      "pmfby",
+      "kisan-credit-card"
+    ],
+    "expected_behavior": "Matches PM-KISAN, PMFBY, and Kisan Credit Card with deterministic PASS on occupation, land ownership, and non-taxpayer exclusions."
+  },
+  {
+    "id": "scenario-3-unemployed-graduate",
+    "title": "Unemployed Graduate Seeking Skill Development",
+    "citizen_persona": "Priya Nair, 23, Unemployed B.Sc. Graduate from Mysuru, Karnataka",
+    "prompt": "I am a 23-year-old unemployed graduate from Karnataka looking for skill development courses, apprenticeship opportunities, or unemployment support.",
+    "profile": {
+      "age": 23,
+      "state": "Karnataka",
+      "district": "Mysuru",
+      "occupation": "unemployed",
+      "education": "graduate",
+      "annual_income": 180000,
+      "gender": "female"
+    },
+    "expected_schemes": [
+      "pmkvy-4",
+      "naps",
+      "karnataka-yuva-nidhi",
+      "pmegp"
+    ],
+    "expected_behavior": "Recommends PMKVY 4.0, NAPS apprenticeship, Karnataka Yuva Nidhi (flags 180-day post-graduation waiting period and 6-year Karnataka study requirement as UNKNOWN to verify), and PMEGP."
+  },
+  {
+    "id": "scenario-4-low-income-family",
+    "title": "Low-Income Family Seeking Welfare Benefits",
+    "citizen_persona": "Lakshmi Devi, 32, Homemaker from Kalaburagi, Karnataka (BPL household)",
+    "prompt": "I am a 32-year-old woman from a low-income BPL family in Karnataka with annual income ₹90,000. We do not have a pucca house or LPG connection and want healthcare and family support schemes.",
+    "profile": {
+      "age": 32,
+      "state": "Karnataka",
+      "district": "Kalaburagi",
+      "occupation": "homemaker",
+      "education": "8th",
+      "annual_income": 90000,
+      "gender": "female",
+      "bpl_status": true,
+      "owns_pucca_house": false,
+      "has_existing_lpg": false,
+      "is_income_tax_payer": false,
+      "area_type": "rural"
+    },
+    "expected_schemes": [
+      "karnataka-gruha-lakshmi",
+      "pmuy",
+      "ab-pmjay",
+      "pmay-g"
+    ],
+    "expected_behavior": "Matches Karnataka Gruha Lakshmi, PM Ujjwala Yojana, Ayushman Bharat PM-JAY, and PMAY-Gramin with full official source citations."
+  },
+  {
+    "id": "scenario-5-senior-citizen",
+    "title": "Senior Citizen Exploring Government Assistance",
+    "citizen_persona": "Venkatesh Rao, 72, Senior Citizen from Hubballi, Karnataka (BPL)",
+    "prompt": "I am a 72-year-old senior citizen from Karnataka with annual income ₹1.0 lakh and BPL card. I need pension, healthcare coverage, and mobility or hearing support.",
+    "profile": {
+      "age": 72,
+      "state": "Karnataka",
+      "district": "Dharwad",
+      "occupation": "retired",
+      "education": "10th",
+      "annual_income": 100000,
+      "bpl_status": true
+    },
+    "expected_schemes": [
+      "ignoaps",
+      "rashtriya-vayoshri",
+      "ab-pmjay"
+    ],
+    "expected_behavior": "Matches IGNOAPS (age >= 60 + BPL), Rashtriya Vayoshri Yojana (age >= 60 + annual income <= ₹1.8L), and Ayushman Bharat PM-JAY (70+ universal senior citizen coverage)."
+  }
+]

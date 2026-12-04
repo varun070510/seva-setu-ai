@@ -1,0 +1,107 @@
+import { SupportedLanguage } from "../types";
+
+export const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
+  en: {
+    brand: "SEVA SETU AI",
+    tagline: "Bridging Citizens to Government Services Through AI.",
+    heroBadge: "Agentic Citizen Service Intelligence • India",
+    heroTitle: "One Citizen. Every Service. One Intelligent Platform.",
+    heroSubtitle:
+      "Describe your real-life situation in plain language. Our six-agent LangGraph system discovers verified Central & State schemes, evaluates published eligibility rules, builds personalized document checklists, and cites official portals.",
+    getStarted: "Launch Citizen Platform",
+    exploreSchemes: "Explore Verified Schemes",
+    navDashboard: "Dashboard",
+    navAssistant: "AI Assistant",
+    navSchemes: "Scheme Explorer",
+    navEligibility: "Eligibility Checker",
+    navDocuments: "Document Intelligence",
+    navTracker: "Progress Tracker",
+    navInspector: "Agent Inspector",
+    navProfile: "Profile",
+    navSettings: "Settings",
+    signIn: "Sign In",
+    register: "Create Account",
+    signOut: "Sign Out",
+    disclaimerBanner:
+      "Advisory Notice: SEVA SETU AI evaluates published rules with official citations. It does not officially authenticate documents or approve government applications.",
+    askPlaceholder:
+      "Describe your situation (e.g., I am a 20-year-old engineering student from Karnataka with ₹1.5 lakh family income)...",
+    send: "Run Multi-Agent Check",
+    recommendedSchemes: "Recommended Schemes",
+    savedSchemes: "Saved Schemes",
+    documentChecklist: "Document Checklist",
+    applicationProgress: "Application Progress",
+    upcomingDeadlines: "Verified Windows & Deadlines",
+    recentActivity: "Recent Activity",
+  },
+  kn: {
+    brand: "ಸೇವಾ ಸೇತು AI",
+    tagline: "AI ಮೂಲಕ ನಾಗರಿಕರನ್ನು ಸರ್ಕಾರಿ ಸೇವೆಗಳಿಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ.",
+    heroBadge: "ಭಾರತದ ಏಜೆಂಟಿಕ್ ನಾಗರಿಕ ಸೇವಾ ವೇದಿಕೆ",
+    heroTitle: "ಒಬ್ಬ ನಾಗರಿಕ. ಪ್ರತಿಯೊಂದು ಸೇವೆ. ಒಂದು ಬುದ್ಧಿವಂತ ವೇದಿಕೆ.",
+    heroSubtitle:
+      "ನಿಮ್ಮ ನೈಜ ಪರಿಸ್ಥಿತಿಯನ್ನು ಸರಳ ಭಾಷೆಯಲ್ಲಿ ವಿವರಿಸಿ. ನಮ್ಮ ಆರು-ಏಜೆಂಟ್ LangGraph ವ್ಯವಸ್ಥೆಯು ಪರಿಶೀಲಿತ ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ, ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ, ಅಧಿಕೃತ ಮೂಲಗಳೊಂದಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ.",
+    getStarted: "ನಾಗರಿಕ ವೇದಿಕೆ ಪ್ರಾರಂಭಿಸಿ",
+    exploreSchemes: "ಪರಿಶೀಲಿತ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ",
+    navDashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    navAssistant: "AI ಸಹಾಯಕ",
+    navSchemes: "ಯೋಜನೆ ಅನ್ವೇಷಕ",
+    navEligibility: "ಅರ್ಹತೆ ಪರಿಶೀಲನೆ",
+    navDocuments: "ದಾಖಲೆ ಬುದ್ಧಿಮತ್ತೆ",
+    navTracker: "ಪ್ರಗತಿ ಟ್ರ್ಯಾಕರ್",
+    navInspector: "ಏಜೆಂಟ್ ಇನ್ಸ್‌ಪೆಕ್ಟರ್",
+    navProfile: "ಪ್ರೊಫೈಲ್",
+    navSettings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+    signIn: "ಸೈನ್ ಇನ್",
+    register: "ಖಾತೆ ತೆರೆಯಿರಿ",
+    signOut: "ಸೈನ್ ಔಟ್",
+    disclaimerBanner:
+      "ಸೂಚನೆ: ಸೇವಾ ಸೇತು AI ಪ್ರಕಟಿತ ನಿಯಮಗಳ ಆಧಾರದ ಮೇಲೆ ಸಲಹಾತ್ಮಕ ಪರಿಶೀಲನೆ ನೀಡುತ್ತದೆ. ಇದು ದಾಖಲೆಗಳನ್ನು ಅಧಿಕೃತವಾಗಿ ದೃಢೀಕರಿಸುವುದಿಲ್ಲ ಅಥವಾ ಅರ್ಜಿಗಳನ್ನು ಅನುಮೋದಿಸುವುದಿಲ್ಲ.",
+    askPlaceholder:
+      "ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿ (ಉದಾ: ನಾನು ಕರ್ನಾಟಕದ 20 ವರ್ಷದ ಇಂಜಿನಿಯರಿಂಗ್ ವಿದ್ಯಾರ್ಥಿ, ವಾರ್ಷಿಕ ಆದಾಯ ₹1.5 ಲಕ್ಷ)...",
+    send: "ಬಹು-ಏಜೆಂಟ್ ಪರಿಶೀಲನೆ ನಡೆಸಿ",
+    recommendedSchemes: "ಶಿಫಾರಸು ಮಾಡಲಾದ ಯೋಜನೆಗಳು",
+    savedSchemes: "ಉಳಿಸಿದ ಯೋಜನೆಗಳು",
+    documentChecklist: "ದಾಖಲೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ",
+    applicationProgress: "ಅರ್ಜಿ ಪ್ರಗತಿ",
+    upcomingDeadlines: "ಪರಿಶೀಲಿತ ಗಡುವುಗಳು",
+    recentActivity: "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ",
+  },
+  hi: {
+    brand: "सेवा सेतु AI",
+    tagline: "AI के माध्यम से नागरिकों को सरकारी सेवाओं से जोड़ना।",
+    heroBadge: "नागरिक सेवा इंटेलिजेंस प्लेटफ़ॉर्म • भारत",
+    heroTitle: "एक नागरिक। हर सेवा। एक बुद्धिमान प्लेटफ़ॉर्म।",
+    heroSubtitle:
+      "अपनी वास्तविक स्थिति सरल भाषा में लिखें। हमारा छह-एजेंट LangGraph सिस्टम सत्यापित केंद्र और राज्य योजनाएँ खोजता है, पात्रता की जाँच करता है और आधिकारिक पोर्टल लिंक प्रदान करता है।",
+    getStarted: "नागरिक प्लेटफ़ॉर्म खोलें",
+    exploreSchemes: "सत्यापित योजनाएँ देखें",
+    navDashboard: "डैशबोर्ड",
+    navAssistant: "AI नागरिक सहायक",
+    navSchemes: "योजना खोज",
+    navEligibility: "पात्रता जाँच",
+    navDocuments: "दस्तावेज़ OCR",
+    navTracker: "आवेदन ट्रैकर",
+    navInspector: "एजेंट इंस्पेक्टर",
+    navProfile: "प्रोफ़ाइल",
+    navSettings: "सेटिंग्स",
+    signIn: "लॉग इन",
+    register: "खाता बनाएँ",
+    signOut: "लॉग आउट",
+    disclaimerBanner:
+      "सूचना: सेवा सेतु AI प्रकाशित नियमों के आधार पर सलाह देता है। यह दस्तावेज़ों को आधिकारिक रूप से प्रमाणित या आवेदनों को स्वीकृत नहीं करता।",
+    askPlaceholder:
+      "अपनी स्थिति लिखें (जैसे: मैं कर्नाटक से 20 वर्षीय इंजीनियरिंग छात्र हूँ, पारिवारिक आय ₹1.5 लाख है)...",
+    send: "मल्टी-एजेंट जाँच चलाएँ",
+    recommendedSchemes: "अनुशंसित योजनाएँ",
+    savedSchemes: "सहेजी गई योजनाएँ",
+    documentChecklist: "दस्तावेज़ चेकलिस्ट",
+    applicationProgress: "आवेदन प्रगति",
+    upcomingDeadlines: "सत्यापित आवेदन समय-सीमा",
+    recentActivity: "हाल की गतिविधि",
+  },
+};
+
+export function t(lang: SupportedLanguage, key: string): string {
+  return TRANSLATIONS[lang]?.[key] || TRANSLATIONS.en[key] || key;
+}

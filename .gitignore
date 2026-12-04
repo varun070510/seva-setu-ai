@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+*.local
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local Databases, Uploads & Vector Store
+*.db
+*.sqlite
+*.sqlite3
+backend/qdrant_storage/
+backend/tmp_uploads/
+qdrant_storage/
+tmp_uploads/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
